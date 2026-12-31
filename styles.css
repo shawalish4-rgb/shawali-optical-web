@@ -74,3 +74,34 @@ th{background:#f7f2e8;color:#75613a}
 .login-wrap,#login-screen.login-wrap{background:#fff!important;background-image:none!important}
 #login-screen.login-wrap::before{display:none!important;content:none!important}
 .login-logo-image{background:transparent!important;box-shadow:none!important}
+
+
+/* Unified white & gold palette across every app module */
+:root{color-scheme:light;--gold:#c5a04b;--gold-dark:#8d6b2d;--gold-soft:#f5efdf;--line:#e8dfcc;--card:#fff;--muted:#817968}
+body,main{background:#fff;color:#342f25}
+.app-header,#module-panel,.tile,.stats article,.login-card{background:#fff;border-color:var(--line)}
+.hero{background:linear-gradient(120deg,#fff 0%,#f6f0e2 100%);border:1px solid var(--line);color:#342f25}
+.hero p,.tile p,.stats article span{color:#817968}
+.eyebrow,.gold-line{color:var(--gold-dark)}
+.gold-line{background:var(--gold)}
+.brand,.director-title{color:var(--gold-dark)}
+.brand-mark,.tile-icon,.patient-avatar{background:linear-gradient(145deg,#e8d7a9,#b18a3e);color:#fff}
+.tile-icon.purple,.tile-icon.violet,.tile-icon.orange,.tile-icon.teal,.tile-icon.coral,.tile-icon.mint,.tile-icon.blue{background:linear-gradient(145deg,#e8d7a9,#b18a3e)}
+.tile{box-shadow:0 5px 18px #6c54200c}
+.tile:hover{border-color:var(--gold);box-shadow:0 8px 22px #8d6b2d18}
+.stats b{color:var(--gold-dark)}
+.primary{background:linear-gradient(135deg,#c9a653,#a17b32);color:#fff}
+.secondary,.text-button,.close-button{background:var(--gold-soft);color:var(--gold-dark)}
+input,select,textarea{background:#fffdf9;border-color:#e6ddca;color:#342f25}
+input:focus,select:focus,textarea:focus{outline:2px solid #ead9ac;border-color:var(--gold)}
+th{background:#f8f4ea;color:#766039}
+.bottom-nav{background:#fffffff5;border-color:var(--line)}
+.bottom-nav button{color:#817968}
+.bottom-nav button.active{background:var(--gold-soft);color:var(--gold-dark)}
+.patient-profile{background:#faf7ef;border-color:var(--line)}
+.patient-note{background:#fbf7ec;border-color:#eee2c4}
+.patient-note b{color:var(--gold-dark)}
+.patient-note p{color:#625a4b}
+#module-panel{box-shadow:0 8px 24px #6c54200c}
+.login-card{border-color:var(--line);box-shadow:0 12px 38px #6c542018}
+footer{color:#968d7d}
