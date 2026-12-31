@@ -64,6 +64,6 @@ th{background:#f7f2e8;color:#75613a}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* Login artwork: force visible full-page branding */
-#login-screen.login-wrap{min-height:calc(100svh - 78px);background-color:#fff;background-image:url("./login-background.svg?v=2");background-repeat:no-repeat;background-position:center center;background-size:min(92vw,620px) auto;position:relative}
-#login-screen.login-wrap::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.08);pointer-events:none}
-#login-screen .login-card{position:relative;z-index:1;background:rgba(255,255,255,.96);border-color:#eee5d2;box-shadow:0 12px 38px rgba(60,45,15,.12)}
+#login-screen.login-wrap{min-height:calc(100svh - 78px);background-color:#fff;background-image:url("./login-background.svg?v=3");background-repeat:no-repeat;background-position:center center;background-size:min(100vw,700px) auto;position:relative;display:grid;place-items:center;padding:24px}
+#login-screen.login-wrap::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.05);pointer-events:none}
+#login-screen .login-card{position:relative;z-index:1;background:rgba(255,255,255,.78);backdrop-filter:blur(1px);border-color:#eee5d2;box-shadow:0 12px 38px rgba(60,45,15,.10)}
