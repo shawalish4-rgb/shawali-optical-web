@@ -18,3 +18,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:175px}}
 @media(max-width:560px){body{padding-bottom:94px}.app-header{height:68px;padding:10px 16px}.brand{font-size:14px}.brand-mark{width:38px;height:38px}.app-header #role-label{display:none}main{margin:16px auto;padding:0 14px}.hero{padding:18px 19px;border-radius:19px}.hero h1{font-size:21px}.hero-emblem{font-size:58px;padding:0 4px}.stats{grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:22px}.stats article{padding:11px 13px}.stats b{font-size:22px}.section-heading h2{font-size:18px}.section-heading>.muted{display:none}.grid{gap:10px}.tile{min-height:158px;padding:13px;border-radius:17px}.tile-icon{width:46px;height:46px;font-size:24px}.tile h2{font-size:15px}.tile p{font-size:11px}.tile-arrow{bottom:8px;left:12px}.toolbar{margin:15px 0}.bottom-nav{bottom:7px;width:calc(100% - 24px)}}
 @media(max-width:360px){.grid{grid-template-columns:1fr}.tile{min-height:135px}}
+
+.patient-search-label{margin:16px 0;max-width:460px}.patient-search-label input{margin-top:5px}
+.patient-profile{display:flex;align-items:center;gap:13px;background:#f2f7f8;border:1px solid #e1e9ec;border-radius:17px;padding:16px;margin:16px 0}
+.patient-avatar{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#40c4ce,#087e91);color:white;font-size:28px}
+.patient-profile h3{margin:0;font-size:19px}.patient-profile p{margin:3px 0 0;color:#788896;font-size:12px}
+.patient-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.patient-detail{padding:12px;border:1px solid #e1e9ec;border-radius:12px;background:#fff;display:grid;gap:3px}
+.patient-detail span{font-size:10px;color:#83919b}.patient-detail b{font-size:13px;color:#203547}
+.patient-note{background:#fff8e9;border:1px solid #f0e1bf;border-radius:13px;padding:13px;margin:14px 0}
+.patient-note b{font-size:12px;color:#87692d}.patient-note p{font-size:12px;margin:5px 0 0;color:#5e5b53;white-space:pre-wrap}
+.patient-section-title{font-size:16px;margin:22px 0 9px}
+@media(max-width:560px){.patient-details{grid-template-columns:repeat(2,minmax(0,1fr))}.patient-profile h3{font-size:17px}}
