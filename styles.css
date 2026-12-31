@@ -69,3 +69,8 @@ th{background:#f7f2e8;color:#75613a}
 #login-screen .login-card{position:relative;z-index:1;background:rgba(255,255,255,.78);backdrop-filter:blur(1px);border-color:#eee5d2;box-shadow:0 12px 38px rgba(60,45,15,.10)}
 
 .login-logo-image{display:block;width:min(100%,260px);height:150px;object-fit:contain;margin:0 auto 4px;border:0;border-radius:0;background:transparent;box-shadow:none}
+
+/* Keep logo only above the form; remove all login-page background artwork */
+.login-wrap,#login-screen.login-wrap{background:#fff!important;background-image:none!important}
+#login-screen.login-wrap::before{display:none!important;content:none!important}
+.login-logo-image{background:transparent!important;box-shadow:none!important}
