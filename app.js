@@ -52,7 +52,8 @@ function renderList(){
  (profile.role==="admin"?'<button class="danger" data-delete="__ID__">حذف</button>':'—');
  $("#module-list").innerHTML=(current==="customers"?'<label class="patient-search-label">بحث بالاسم أو رقم الهاتف<input id="patient-search" type="search" placeholder="اكتب اسم المريض أو الهاتف"></label>':'')+
  (rows.length?'<div class="table-wrap"><table><thead><tr>'+d.fields.map(f=>'<th>'+esc(f[1])+'</th>').join("")+'<th>إجراء</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+d.fields.map(f=>'<td>'+esc(r[f[0]])+'</td>').join("")+'<td>'+action.replaceAll("__ID__",esc(r.id))+'</td></tr>').join("")+'</tbody></table></div>':'<p class="muted">لا توجد سجلات بعد.</p>');
- $("#module-list").querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>renderCustomerProfile(b.dataset.view));\n $("#module-list").querySelectorAll("[data-print]").forEach(b=>b.onclick=()=>printInvoice(b.dataset.print));
+ $("#module-list").querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>renderCustomerProfile(b.dataset.view));
+ $("#module-list").querySelectorAll("[data-print]").forEach(b=>b.onclick=()=>printInvoice(b.dataset.print));
  const search=$("#patient-search");
  if(search)search.oninput=()=>{const term=search.value.trim().toLowerCase();$("#module-list").querySelectorAll("tbody tr").forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(term));};
  $("#module-list").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(confirm("حذف هذا السجل؟")){try{await deleteDoc(doc(dbx,current,b.dataset.delete));records[current]=records[current].filter(x=>x.id!==b.dataset.delete);renderList();renderHome();}catch(e){alert("تعذر الحذف: "+e.message);}}});
