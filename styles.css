@@ -67,3 +67,5 @@ th{background:#f7f2e8;color:#75613a}
 #login-screen.login-wrap{min-height:calc(100svh - 78px);background-color:#fff;background-image:url("./login-background.svg?v=3");background-repeat:no-repeat;background-position:center center;background-size:min(100vw,700px) auto;position:relative;display:grid;place-items:center;padding:24px}
 #login-screen.login-wrap::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.05);pointer-events:none}
 #login-screen .login-card{position:relative;z-index:1;background:rgba(255,255,255,.78);backdrop-filter:blur(1px);border-color:#eee5d2;box-shadow:0 12px 38px rgba(60,45,15,.10)}
+
+.login-logo-image{display:block;width:min(100%,260px);height:150px;object-fit:contain;margin:0 auto 4px;border:0;border-radius:0;background:transparent;box-shadow:none}
