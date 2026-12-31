@@ -105,3 +105,11 @@ th{background:#f8f4ea;color:#766039}
 #module-panel{box-shadow:0 8px 24px #6c54200c}
 .login-card{border-color:var(--line);box-shadow:0 12px 38px #6c542018}
 footer{color:#968d7d}
+
+
+/* Account settings panel */
+.settings-panel{max-width:620px;margin:18px auto;padding:20px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px #6c54200c}
+.settings-panel[hidden]{display:none!important}
+.settings-summary{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:18px 0;color:#817968;font-size:13px}
+.settings-summary b{color:#342f25}
+.settings-panel #logout{width:100%;margin-top:8px}
