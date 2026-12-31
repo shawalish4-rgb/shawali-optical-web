@@ -7,22 +7,43 @@ service cloud.firestore {
     }
     function activeUser() { return signedIn() && profile().active == true; }
     function admin() { return activeUser() && profile().role == "admin"; }
+    function branchUser() { return activeUser() && profile().role == "employee"; }
+    function protectedCollection(collection) {
+      return collection in ["staff", "branches", "payroll"];
+    }
 
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || admin());
-      // User roles, active flags and branch assignments must be administered outside the client.
+      // Only an existing administrator can manage user profiles and permissions.
       allow create, update, delete: if admin();
     }
 
+    match /attendance/{docId} {
+      allow read: if admin() || (branchUser() && resource.data.branch == profile().branch &&
+                                 resource.data.uid == request.auth.uid);
+      allow create: if admin() || (branchUser() &&
+                                   request.resource.data.branch == profile().branch &&
+                                   request.resource.data.uid == request.auth.uid);
+      allow update: if admin() || (branchUser() &&
+                                   resource.data.branch == profile().branch &&
+                                   resource.data.uid == request.auth.uid &&
+                                   request.resource.data.branch == profile().branch &&
+                                   request.resource.data.uid == request.auth.uid);
+      allow delete: if admin();
+    }
+
     match /{collection}/{docId} {
-      allow read: if collection != "users" && activeUser() &&
-        (admin() || resource.data.branch == profile().branch);
-      allow create: if collection != "users" && activeUser() &&
-        (admin() || request.resource.data.branch == profile().branch);
-      allow update: if collection != "users" && activeUser() &&
-        (admin() || (resource.data.branch == profile().branch &&
+      allow read: if collection != "users" && collection != "attendance" && activeUser() &&
+        (admin() || (!protectedCollection(collection) &&
+                     resource.data.branch == profile().branch));
+      allow create: if collection != "users" && collection != "attendance" && activeUser() &&
+        (admin() || (!protectedCollection(collection) &&
                      request.resource.data.branch == profile().branch));
-      allow delete: if collection != "users" && admin();
+      allow update: if collection != "users" && collection != "attendance" && activeUser() &&
+        (admin() || (!protectedCollection(collection) &&
+                     resource.data.branch == profile().branch &&
+                     request.resource.data.branch == profile().branch));
+      allow delete: if collection != "users" && collection != "attendance" && admin();
     }
   }
 }
