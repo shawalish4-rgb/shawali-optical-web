@@ -33,3 +33,32 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 /* Director identity under the optical center brand */
 .brand-director{display:flex;flex-direction:column;gap:1px;margin-top:3px;line-height:1.45}.director-title{font-size:10px;font-weight:600;color:#9a7a3c}.director-name{font-size:12px;font-weight:800;color:#17384a}.login-director{align-items:center;margin:8px 0 16px;text-align:center}.login-director .director-title{font-size:11px}.login-director .director-name{font-size:14px}@media(max-width:520px){.app-header{height:auto;min-height:78px;padding:10px 12px}.brand-director .director-name{font-size:10px}.brand-director .director-title{font-size:9px}.brand-wrap{gap:8px}.brand{font-size:15px}}
+
+
+/* Shawali premium ivory and gold finish */
+:root{font-family:'Cairo',system-ui,-apple-system,"Segoe UI",sans-serif;color:#302a20;background:#faf8f2;--teal:#a98236;--teal-dark:#76571f;--gold:#c9a24d;--line:#e9e1d1;--card:#fffdf8;--muted:#877f70}
+body{background:#faf8f2;color:#302a20}
+.app-header{background:#fffdf8;border-bottom-color:#e9e1d1;box-shadow:0 3px 16px #5c48200a}
+.brand-mark{background:linear-gradient(145deg,#e8d39b,#a98236);color:#fffaf0;box-shadow:0 5px 14px #a9843828}
+.brand{color:#94702e}
+.hero{background:linear-gradient(115deg,#fffdf8,#f1eadb);color:#3d3426;border:1px solid #e9dfca;box-shadow:0 8px 24px #5c48200a}
+.hero p{color:#827763}.eyebrow{color:#a17c35}.hero-emblem{color:#c9a24d}
+.stats article,.tile,#module-panel,.login-card{background:#fffdf8;border-color:#e9e1d1;box-shadow:0 5px 18px #5c48200a}
+.stats article span,.tile p{color:#877f70}.stats b{color:#8a682b}
+.gold-line{background:#c9a24d}
+.tile:hover{border-color:#c9a24d;box-shadow:0 8px 20px #9a783018}
+.tile-icon{background:linear-gradient(145deg,#e4cf98,#a98236);color:#fffdf8;box-shadow:0 5px 12px #8c6c2a20}
+.tile-icon.purple,.tile-icon.violet,.tile-icon.orange,.tile-icon.teal,.tile-icon.coral,.tile-icon.mint,.tile-icon.blue{background:linear-gradient(145deg,#e4cf98,#a98236)}
+.primary{background:linear-gradient(135deg,#b9954e,#92702f);color:#fffdf8}
+.secondary{background:#f2ead8;color:#785c29}
+.danger{background:#faece7;color:#a84431}
+input,select,textarea{background:#fcfaf5;border-color:#e5ddce;color:#3d3426}
+input:focus,select:focus,textarea:focus{outline-color:#e8d39b;border-color:#b9954e}
+th{background:#f7f2e8;color:#75613a}
+.close-button,.text-button{background:#f3eddf;color:#80632c}
+.bottom-nav{background:#fffdf8f2;border-color:#e9e1d1;box-shadow:0 8px 28px #5c482018}
+.bottom-nav button.active{background:#f2ead8;color:#76571f}
+.patient-profile{background:#f8f3e8;border-color:#e9e1d1}
+.patient-avatar{background:linear-gradient(145deg,#e4cf98,#a98236)}
+.patient-note{background:#fff8e9;border-color:#eee0bd}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
