@@ -6,9 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="app-header">
-  <div class="brand-wrap"><div class="brand-mark">S</div><div class="brand-copy"><div class="brand">SHAWALI OPTICAL</div><div class="muted">مركز شوالي للبصريات</div><div class="brand-director">المدير العام وأخصائي البصريات</div><div class="director-name">علاء الدين محمد شوالي</div></div></div><span id="signed-user"></span><span id="role-label"></span><button id="logout" class="text-button" type="button">خروج</button></div>
-</header>
+<header class="app-header"><div class="brand-wrap"><div class="brand-mark">S</div><div class="brand-copy"><div class="brand">SHAWALI OPTICAL</div><div class="muted">مركز شوالي للبصريات</div><div class="brand-director">المدير العام وأخصائي البصريات</div><div class="director-name">علاء الدين محمد شوالي</div></div></div><div id="account-box"><span id="signed-user"></span><span id="role-label"></span><button id="logout" class="text-button" type="button">خروج</button></div></header>
 <section id="login-screen" class="login-wrap">
 <form id="login-form" class="login-card"><div class="brand-mark large">S</div><div class="brand">SHAWALI OPTICAL</div><h1>تسجيل الدخول</h1><p class="muted">نظام إدارة مركز شوالي للبصريات</p><div class="login-director"><div class="brand-director">المدير العام وأخصائي البصريات</div><div class="director-name">علاء الدين محمد شوالي</div></div>
 <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required></label>
@@ -36,6 +34,8 @@
 <button class="tile" data-module="conversion"><span class="tile-icon mint">⇄</span><h2>تحويل المقاسات</h2><p>من مقاس النظارة إلى العدسة</p><span class="tile-arrow">←</span></button>
 <button class="tile" data-module="reports"><span class="tile-icon blue">▥</span><h2>الإحصاءات</h2><p>المبيعات والفحوصات والأداء</p><span class="tile-arrow">←</span></button>
 <button class="tile" data-module="staff"><span class="tile-icon mint">♧</span><h2>الموظفون</h2><p>إدارة الموظفين والصلاحيات</p><span class="tile-arrow">←</span></button>
+<button class="tile" data-module="attendance"><span class="tile-icon teal">◷</span><h2>الحضور والانصراف</h2><p>سجل دوام الموظفين اليومي</p><span class="tile-arrow">←</span></button>
+<button class="tile" data-module="payroll"><span class="tile-icon orange">₪</span><h2>الرواتب</h2><p>الرواتب والمكافآت والخصومات</p><span class="tile-arrow">←</span></button>
 <button class="tile" data-module="branches"><span class="tile-icon blue">⌂</span><h2>الفروع</h2><p>إدارة فروع المركز</p><span class="tile-arrow">←</span></button>
 </section>
 <section class="toolbar"><button class="secondary" id="attendance">تسجيل الحضور</button><button class="secondary" id="export-data">تصدير نسخة احتياطية</button></section>
