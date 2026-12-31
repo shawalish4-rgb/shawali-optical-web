@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=white-gold-20261231">
 </head>
 <body>
-<header class="app-header"><div class="brand-wrap"><div class="brand-mark">S</div><div class="brand-copy"><div class="brand">SHAWALI OPTICAL</div><div class="muted">مركز شوالي للبصريات</div></div></div><div id="account-box"><span id="signed-user"></span><span id="role-label"></span><button id="logout" class="text-button" type="button">خروج</button></div></header>
+<header class="app-header"><div class="brand-wrap"><div class="brand-mark">S</div><div class="brand-copy"><div class="brand">SHAWALI OPTICAL</div><div class="muted">مركز شوالي للبصريات</div></div></div><div id="account-box"><span id="signed-user"></span><span id="role-label"></span><button id="settings-open" class="text-button" type="button">الإعدادات ⚙</button></div></header>
 <section id="login-screen" class="login-wrap" style="background:#fff!important;background-image:none!important;">
 <form id="login-form" class="login-card"><img class="login-logo-image" src="./login-background.svg?v=4" alt="شعار شوالي للبصريات"><div class="brand">SHAWALI OPTICAL</div><h1>تسجيل الدخول</h1><p class="muted">نظام إدارة مركز شوالي للبصريات</p><div class="login-director"><div class="brand-director">المدير العام أخصائي البصريات</div><div class="director-name">علاء الدين محمد شوالي</div></div>
 <label>اختر الفرع<select id="login-branch" required><option value="">اختر الفرع</option><option value="admin">الإدارة / المدير</option><option value="جلال">فرع شارع جلال</option><option value="الأقصى">فرع الأقصى</option><option value="النص">فرع النص</option></select></label>
@@ -39,10 +39,10 @@
 <button class="tile" data-module="payroll"><span class="tile-icon orange">₪</span><h2>الرواتب</h2><p>الرواتب والمكافآت والخصومات</p><span class="tile-arrow">←</span></button>
 <button class="tile" data-module="branches"><span class="tile-icon blue">⌂</span><h2>الفروع</h2><p>إدارة فروع المركز</p><span class="tile-arrow">←</span></button>
 </section>
-<section class="toolbar"><button class="secondary" id="attendance">تسجيل الحضور</button><button class="secondary" id="export-data">تصدير نسخة احتياطية</button></section>
+<section id="settings-panel" class="settings-panel" hidden><div class="panel-head"><div><span class="eyebrow">الحساب</span><h2>الإعدادات</h2></div><button class="close-button" id="settings-close" type="button" aria-label="إغلاق">×</button></div><div class="settings-summary"><span>المستخدم</span><b id="settings-user"></b><span>الفرع</span><b id="settings-branch"></b><span>الصلاحية</span><b id="settings-role"></b></div><button id="logout" class="primary" type="button">تسجيل الخروج</button></section><section class="toolbar"><button class="secondary" id="attendance">تسجيل الحضور</button><button class="secondary" id="export-data">تصدير نسخة احتياطية</button></section>
 <section id="module-panel" hidden><div class="panel-head"><div><span class="eyebrow">إدارة المركز</span><h2 id="module-title"></h2></div><button class="close-button" id="close-panel" type="button" aria-label="إغلاق">×</button></div><form id="module-form"></form><div id="module-list"></div></section>
 </main>
 <nav class="bottom-nav" id="bottom-nav" hidden><button class="active" data-nav="home">⌂<span>الرئيسية</span></button><button data-module="reports">▥<span>الإحصاءات</span></button><button data-module="exams">◉<span>الفحوصات</span></button><button data-module="customers">♙<span>المرضى</span></button></nav>
 <footer>© Shawali Optical · نظام إدارة المركز · المدير العام أخصائي البصريات: علاء الدين محمد شوالي</footer>
-<script type="module" src="app.js?v=logout-login-screen-20261231"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<script type="module" src="app.js?v=settings-20261231"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>
