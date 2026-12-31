@@ -214,3 +214,97 @@ main{margin:19px auto;padding:0 15px}.hero{min-height:158px;padding:23px 20px;bo
 .login-card{padding:25px 20px}.bottom-nav{bottom:8px;width:calc(100% - 22px)}.bottom-nav button{min-width:56px;padding:7px 9px}
 }
 @media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* Responsive sizing pass — phones, tablets and desktop */
+html{width:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{width:100%;min-width:0;overflow-x:hidden}
+main{width:100%;min-width:0}
+.app-header{width:100%;min-width:0}
+#account-box{min-width:0;justify-content:flex-end}
+.home-summary,.dashboard-grid,.grid,.hero,.section-heading{min-width:0}
+.tile{min-width:0;overflow-wrap:anywhere}
+.tile h2,.tile p{overflow-wrap:anywhere}
+#module-panel{min-width:0;max-width:100%;overflow:hidden}
+#module-list{min-width:0;max-width:100%}
+.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{min-width:560px}
+#module-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+#module-form label{min-width:0}
+#module-form input,#module-form select,#module-form textarea{min-width:0;max-width:100%}
+#module-form button[type=submit]{grid-column:1/-1;min-height:48px}
+.patient-hero,.patient-reminder,.patient-balance,.patient-exam-card{min-width:0;max-width:100%}
+.patient-rx{max-width:100%;overscroll-behavior-inline:contain}
+.bottom-nav{max-width:calc(100vw - 20px)}
+@media(min-width:1200px){
+ main{padding-inline:34px}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+ .tile{min-height:178px;padding:22px}
+ #module-panel{padding:30px}
+ #module-form{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+}
+@media(min-width:700px) and (max-width:1199px){
+ main{padding-inline:22px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+ #module-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:699px){
+ body{padding-bottom:100px}
+ .app-header{min-height:70px;height:auto;padding:10px 13px;gap:8px}
+ .brand-wrap{gap:9px;min-width:0}
+ .brand-copy{min-width:0}
+ .brand{font-size:12px;letter-spacing:1px;white-space:nowrap}
+ .brand-wrap .muted{font-size:10px;white-space:nowrap}
+ #account-box{gap:5px;font-size:10px}
+ #account-box .text-button{padding:7px 9px;font-size:10px}
+ main{margin:17px auto;padding-inline:13px}
+ .hero{display:flex;align-items:center;gap:8px;padding:20px 16px;min-height:145px}
+ .hero>div:first-child{min-width:0;flex:1}
+ .hero .eyebrow{font-size:8px;letter-spacing:1px}
+ .hero h1{font-size:clamp(18px,5vw,22px);line-height:1.45}
+ .hero p{font-size:10px;line-height:1.7}
+ .hero-emblem{width:60px;height:60px;flex:0 0 60px;font-size:45px}
+ .home-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .summary-card{min-width:0;padding:12px;min-height:86px}
+ .summary-card b{font-size:27px}
+ .summary-card span:not(.summary-symbol){font-size:10px}
+ .summary-symbol{width:34px;height:34px;font-size:17px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .tile{min-height:142px;padding:12px}
+ .tile-icon{width:37px;height:37px;font-size:19px}
+ .tile h2{font-size:12px;line-height:1.55}
+ .tile p{font-size:9px;line-height:1.55}
+ .section-heading h2{font-size:16px}
+ #module-panel{padding:15px;border-radius:18px}
+ #module-form{grid-template-columns:minmax(0,1fr);gap:11px}
+ #module-form button[type=submit]{grid-column:auto;width:100%}
+ .patient-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .patient-hero-top{align-items:center;gap:9px}
+ .patient-avatar-large{width:58px;height:58px;flex-basis:58px;border-radius:17px}
+ .patient-hero-copy h2{font-size:18px}
+ .patient-contact-actions a,.patient-contact-actions button{flex:1;text-align:center;min-width:0}
+ .patient-quick-actions{flex-wrap:wrap}
+ .patient-quick-actions button{flex:1;min-width:0}
+ .bottom-nav{left:50%;width:calc(100% - 18px);gap:2px;padding:6px;bottom:max(7px,env(safe-area-inset-bottom))}
+ .bottom-nav button{min-width:0;flex:1;padding:7px 4px;font-size:18px}
+ .bottom-nav button span{font-size:9px}
+ footer{padding-bottom:110px}
+}
+@media(max-width:380px){
+ main{padding-inline:10px}
+ .app-header{padding-inline:10px}
+ .brand{font-size:11px;letter-spacing:.6px}
+ #account-box .text-button{padding:6px 7px}
+ .hero{padding:17px 12px}
+ .hero-emblem{width:48px;height:48px;flex-basis:48px;font-size:36px}
+ .tile{min-height:134px;padding:10px}
+ .tile h2{font-size:11px}
+ .tile p{font-size:8px}
+ .summary-card{padding:10px}
+ .summary-symbol{display:none}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+ .login-wrap{min-height:auto;padding:18px}
+ .login-card{padding:20px;gap:9px}
+ .bottom-nav{position:sticky;margin:12px auto;transform:none;left:auto}
+}
