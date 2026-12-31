@@ -1,53 +1,32 @@
-const DBKEY="shawali_optical_demo_v1";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const firebaseApp=initializeApp(firebaseConfig),auth=getAuth(firebaseApp),dbx=getFirestore(firebaseApp);
 const definitions={
  sales:{title:"المبيعات والفواتير",fields:[["customer","اسم العميل"],["item","المنتج"],["amount","المبلغ بالشيكل"],["branch","الفرع"]]},
- exams:{title:"فحوصات النظر",fields:[["customer","اسم العميل"],["date","التاريخ"],["right","العين اليمنى (SPH)"],["left","العين اليسرى (SPH)"],["note","ملاحظات"]]},
- conversion:{title:"تحويل مقاس النظارة إلى عدسة لاصقة",fields:[["eye","العين"],["sphere","قوة النظارة SPH"],["vertex","مسافة العدسة بالملم (افتراضي 12)"]]},
- stock:{title:"المخزون",fields:[["item","اسم المنتج"],["sku","رمز المنتج"],["qty","الكمية"],["price","السعر بالشيكل"]]},
+ exams:{title:"فحوصات النظر",fields:[["customer","اسم العميل"],["date","التاريخ"],["right","العين اليمنى (SPH)"],["left","العين اليسرى (SPH)"],["branch","الفرع"],["note","ملاحظات"]]},
+ stock:{title:"المخزون",fields:[["item","اسم المنتج"],["sku","رمز المنتج"],["qty","الكمية"],["price","السعر بالشيكل"],["branch","الفرع"]]},
  customers:{title:"العملاء",fields:[["name","اسم العميل"],["phone","رقم الهاتف"],["branch","الفرع"],["note","ملاحظات"]]},
- staff:{title:"الموظفون والدوام",fields:[["name","اسم الموظف"],["phone","رقم الهاتف"],["branch","الفرع"],["role","الدور"]]},
- branches:{title:"الفروع",fields:[["name","اسم الفرع"],["note","ملاحظات"]]},
- reports:{title:"التقارير",fields:[]}
+ staff:{title:"الموظفون",fields:[["name","اسم الموظف"],["phone","رقم الهاتف"],["branch","الفرع"],["role","الدور"]]},
+ branches:{title:"الفروع",fields:[["name","اسم الفرع"],["branch","معرّف الفرع"],["note","ملاحظات"]]}
 };
-let db=JSON.parse(localStorage.getItem(DBKEY)||"{}");
-Object.keys(definitions).forEach(k=>db[k] ||= []);
-const save=()=>localStorage.setItem(DBKEY,JSON.stringify(db));
-let current="sales";
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderHome(){
- $("#summary-sales").textContent=db.sales.length;
- $("#summary-customers").textContent=db.customers.length;
- $("#summary-stock").textContent=db.stock.reduce((n,x)=>n+(Number(x.qty)||0),0);
- $("#summary-exams").textContent=db.exams.length;
-}
-function openModule(key){
- current=key;const d=definitions[key];$("#module-title").textContent=d.title;
- $("#module-panel").hidden=false;$("#module-form").innerHTML="";
- $("#module-list").innerHTML="";
- $("#module-form").hidden=key==="reports"||key==="conversion";
- $("#module-list").hidden=key==="conversion";
- if(key==="reports"){renderReports();$("#module-panel").scrollIntoView({behavior:"smooth"});return;}
- if(key==="conversion"){renderConversion();$("#module-panel").scrollIntoView({behavior:"smooth"});return;}
- $("#module-form").innerHTML=d.fields.map(([name,label])=>'<label>'+esc(label)+'<input name="'+esc(name)+'" '+(name==="amount"||name==="qty"||name==="price"?'type="number" step="any"':'')+' required></label>').join("")+'<button class="primary" type="submit">حفظ السجل</button>';
- $("#module-form").onsubmit=e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target).entries());obj.id=Date.now().toString();db[key].push(obj);save();e.target.reset();renderList();renderHome();};
- renderList();$("#module-panel").scrollIntoView({behavior:"smooth"});
-}
-function renderList(){
- const d=definitions[current],rows=db[current]||[];
- $("#module-list").innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr>'+d.fields.map(f=>'<th>'+esc(f[1])+'</th>').join("")+'<th>إجراء</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+d.fields.map(f=>'<td>'+esc(r[f[0]])+'</td>').join("")+'<td><button class="danger" data-delete="'+esc(r.id)+'">حذف</button></td></tr>').join("")+'</tbody></table></div>':'<p class="muted">لا توجد سجلات بعد.</p>';
- $("#module-list").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("حذف هذا السجل؟")){db[current]=db[current].filter(x=>x.id!==b.dataset.delete);save();renderList();renderHome();}});
-}
-function renderConversion(){
- $("#module-form").hidden=false;$("#module-form").innerHTML='<label>قوة النظارة SPH<input id="conv-sph" type="number" step=".25" value="-4.00"></label><label>مسافة العدسة بالملم<input id="conv-vertex" type="number" step=".5" value="12"></label><button class="primary" id="calc-conv" type="button">احسب القوة التقريبية</button><div class="notice" id="conv-result">أدخل القيم واضغط احسب.</div>';
- $("#calc-conv").onclick=()=>{const f=Number($("#conv-sph").value),v=Number($("#conv-vertex").value)/1000;if(!Number.isFinite(f)||!Number.isFinite(v)||v<0){$("#conv-result").textContent="تحقق من القيم المدخلة.";return;}const power=f/(1-v*f);$("#conv-result").textContent="القوة التقريبية للعدسة اللاصقة: "+(Math.round(power*4)/4).toFixed(2)+" D. النتيجة تقريبية ويجب أن يعتمدها مختص بعد فحص الملاءمة.";};
-}
-function renderReports(){
- $("#module-list").hidden=false;$("#module-list").innerHTML='<div class="stats"><article><span>إجمالي الفواتير</span><b>'+db.sales.length+'</b></article><article><span>إجمالي المبيعات (₪)</span><b>'+db.sales.reduce((n,x)=>n+(Number(x.amount)||0),0).toFixed(2)+'</b></article><article><span>العملاء</span><b>'+db.customers.length+'</b></article><article><span>سجلات الفحص</span><b>'+db.exams.length+'</b></article></div>';
-}
+let profile=null,records={};let current="sales";
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const branchNames={"جلال":"شارع جلال","الأقصى":"الأقصى","النص":"النص"};
+function showApp(user){$("#login-screen").hidden=true;$("#app-screen").hidden=false;$("#signed-user").textContent=profile.name||user.email;$("#role-label").textContent=profile.role==="admin"?"مدير":"موظف · "+(profile.branch||"");document.querySelectorAll('[data-module="staff"],[data-module="branches"],[data-module="reports"]').forEach(b=>b.hidden=profile.role!=="admin");}
+function renderHome(){const sum=(k)=>records[k]?.length||0;$("#summary-sales").textContent=sum("sales");$("#summary-customers").textContent=sum("customers");$("#summary-stock").textContent=(records.stock||[]).reduce((n,x)=>n+(Number(x.qty)||0),0);$("#summary-exams").textContent=sum("exams");}
+async function loadRecords(){records={};for(const key of Object.keys(definitions)){const snap=await getDocs(collection(dbx,key));records[key]=snap.docs.map(d=>({id:d.id,...d.data()}));if(profile.role!=="admin")records[key]=records[key].filter(x=>x.branch===profile.branch);}renderHome();}
+async function persist(key,obj){await setDoc(doc(dbx,key,obj.id),obj);records[key] ||= [];const i=records[key].findIndex(x=>x.id===obj.id);if(i<0)records[key].push(obj);else records[key][i]=obj;renderHome();}
+async function openModule(key){if(key==="reports"){renderReports();return;}if(key==="conversion"){renderConversion();return;}if(key==="staff"||key==="branches"||key==="sales"||key==="exams"||key==="stock"||key==="customers"){}current=key;const d=definitions[key];$("#module-title").textContent=d.title;$("#module-panel").hidden=false;$("#module-form").innerHTML=d.fields.map(([name,label])=>name==="branch"&&profile.role!=="admin"?'<label>'+esc(label)+'<input name="branch" value="'+esc(profile.branch)+'" readonly></label>':name==="branch"?'<label>'+esc(label)+'<select name="branch" required><option value="جلال">شارع جلال</option><option value="الأقصى">الأقصى</option><option value="النص">النص</option></select></label>':'<label>'+esc(label)+'<input name="'+esc(name)+'" '+(["amount","qty","price"].includes(name)?'type="number" step="any"':'')+' required></label>').join("")+'<button class="primary" type="submit">حفظ السجل</button>';$("#module-form").hidden=false;$("#module-list").hidden=false;$("#module-form").onsubmit=async e=>{e.preventDefault();try{const obj=Object.fromEntries(new FormData(e.target).entries());obj.id=crypto.randomUUID();obj.createdAt=new Date().toISOString();if(!obj.branch)obj.branch=profile.branch;await persist(key,obj);e.target.reset();renderList();}catch(err){alert("تعذر الحفظ: "+err.message);}};renderList();$("#module-panel").scrollIntoView({behavior:"smooth"});}
+function renderList(){const d=definitions[current],rows=records[current]||[];$("#module-list").innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr>'+d.fields.map(f=>'<th>'+esc(f[1])+'</th>').join("")+'<th>إجراء</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+d.fields.map(f=>'<td>'+esc(r[f[0]])+'</td>').join("")+'<td>'+(profile.role==="admin"?'<button class="danger" data-delete="'+esc(r.id)+'">حذف</button>':'—')+'</td></tr>').join("")+'</tbody></table></div>':'<p class="muted">لا توجد سجلات بعد.</p>';$("#module-list").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(confirm("حذف هذا السجل؟")){try{await deleteDoc(doc(dbx,current,b.dataset.delete));records[current]=records[current].filter(x=>x.id!==b.dataset.delete);renderList();renderHome();}catch(e){alert("تعذر الحذف: "+e.message);}}});}
+function renderConversion(){$("#module-panel").hidden=false;$("#module-title").textContent="تحويل مقاس النظارة إلى عدسة لاصقة";$("#module-form").hidden=false;$("#module-list").hidden=true;$("#module-form").innerHTML='<label>قوة النظارة SPH<input id="conv-sph" type="number" step=".25" value="-4.00"></label><label>مسافة العدسة بالملم<input id="conv-vertex" type="number" step=".5" value="12"></label><button class="primary" id="calc-conv" type="button">احسب القوة التقريبية</button><div class="notice" id="conv-result">أدخل القيم واضغط احسب.</div>';$("#calc-conv").onclick=()=>{const f=Number($("#conv-sph").value),v=Number($("#conv-vertex").value)/1000;if(!Number.isFinite(f)||!Number.isFinite(v)||v<0){$("#conv-result").textContent="تحقق من القيم.";return;}$("#conv-result").textContent="القوة التقريبية: "+(Math.round((f/(1-v*f))*4)/4).toFixed(2)+" D. يجب أن يعتمد مختص النتيجة بعد فحص الملاءمة.";};}
+function renderReports(){$("#module-panel").hidden=false;$("#module-title").textContent="التقارير";$("#module-form").hidden=true;$("#module-list").hidden=false;$("#module-list").innerHTML='<div class="stats"><article><span>الفواتير</span><b>'+records.sales.length+'</b></article><article><span>المبيعات ₪</span><b>'+records.sales.reduce((n,x)=>n+(Number(x.amount)||0),0).toFixed(2)+'</b></article><article><span>العملاء</span><b>'+records.customers.length+'</b></article><article><span>الفحوصات</span><b>'+records.exams.length+'</b></article></div>';}
 document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>openModule(b.dataset.module)));
 $("#close-panel").onclick=()=>$("#module-panel").hidden=true;
-$("#export-data").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="shawali-optical-backup.json";a.click();URL.revokeObjectURL(a.href);};
-$("#import-data").onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const incoming=JSON.parse(reader.result);if(!incoming||typeof incoming!=="object")throw Error();db=incoming;Object.keys(definitions).forEach(k=>db[k] ||= []);save();renderHome();alert("تم استيراد النسخة الاحتياطية");}catch{alert("ملف النسخة الاحتياطية غير صالح");}};reader.readAsText(file);};
-$("#attendance").onclick=()=>{const name=prompt("اسم الموظف لتسجيل الحضور");if(!name)return;const key="shawali_attendance";const arr=JSON.parse(localStorage.getItem(key)||"[]");arr.push({name,at:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(arr));alert("تم تسجيل حضور "+name+" على هذا الجهاز.");};
-renderHome();
+$("#login-form").onsubmit=async e=>{e.preventDefault();$("#login-error").textContent="";try{await signInWithEmailAndPassword(auth,$("#email").value.trim(),$("#password").value);}catch(err){$("#login-error").textContent="تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور وإعداد Firebase.";console.error(err);}};
+$("#logout").onclick=()=>signOut(auth);
+$("#attendance").onclick=async()=>{const name=profile.name||auth.currentUser.email;try{await setDoc(doc(dbx,"attendance",crypto.randomUUID()),{name,uid:auth.currentUser.uid,branch:profile.branch,at:new Date().toISOString()});alert("تم تسجيل الحضور.");}catch(e){alert("تعذر تسجيل الحضور: "+e.message);}};
+$("#export-data").onclick=()=>{const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="shawali-optical-backup.json";a.click();URL.revokeObjectURL(a.href);};
+onAuthStateChanged(auth,async user=>{if(!user){profile=null;$("#app-screen").hidden=true;$("#login-screen").hidden=false;return;}try{const {getDoc}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");const snap=await getDoc(doc(dbx,"users",user.uid));if(!snap.exists()||snap.data().active!==true)throw new Error("Account is not active");profile=snap.data();await loadRecords();showApp(user);}catch(e){await signOut(auth);$("#login-error").textContent="الحساب غير مفعّل أو ملف المستخدم غير موجود في Firestore.";console.error(e);}});
