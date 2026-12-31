@@ -62,3 +62,8 @@ th{background:#f7f2e8;color:#75613a}
 .patient-avatar{background:linear-gradient(145deg,#e4cf98,#a98236)}
 .patient-note{background:#fff8e9;border-color:#eee0bd}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Login artwork: force visible full-page branding */
+#login-screen.login-wrap{min-height:calc(100svh - 78px);background-color:#fff;background-image:url("./login-background.svg?v=2");background-repeat:no-repeat;background-position:center center;background-size:min(92vw,620px) auto;position:relative}
+#login-screen.login-wrap::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.08);pointer-events:none}
+#login-screen .login-card{position:relative;z-index:1;background:rgba(255,255,255,.96);border-color:#eee5d2;box-shadow:0 12px 38px rgba(60,45,15,.12)}
