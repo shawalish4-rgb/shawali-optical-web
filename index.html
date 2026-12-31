@@ -1,15 +1,17 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f3ea"><title>Shawali Optical | شوالي للبصريات</title><link rel="stylesheet" href="styles.css"></head>
-<body><header><div><div class="brand">SHAWALI OPTICAL</div><div class="muted">مركز شوالي للبصريات</div></div><div class="muted">نظام إدارة المركز</div></header>
-<main><section class="welcome"><h1>أهلاً بك في شوالي للبصريات</h1><p class="muted">لوحة إدارة الفروع والعمليات اليومية</p></section>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f3ea"><title>Shawali Optical | شوالي للبصريات</title><link rel="stylesheet" href="styles.css"></head><body>
+<header><div><div class="brand">SHAWALI OPTICAL</div><div class="muted">مركز شوالي للبصريات</div></div><div class="muted">نظام إدارة المركز</div></header>
+<main><section class="welcome"><h1>أهلاً بك في شوالي للبصريات</h1><p class="muted">لوحة إدارة الفروع والعمليات اليومية · العملة: الشيكل ₪</p></section>
+<div class="stats"><article><span>الفواتير</span><b id="summary-sales">0</b></article><article><span>العملاء</span><b id="summary-customers">0</b></article><article><span>كمية المخزون</span><b id="summary-stock">0</b></article><article><span>الفحوصات</span><b id="summary-exams">0</b></article></div>
 <section class="grid">
-<button class="tile" data-module="sales"><div class="ico">🧾</div><h2>المبيعات والفواتير</h2><p>إدارة الفواتير والمبيعات</p></button>
-<button class="tile" data-module="exams"><div class="ico">👓</div><h2>فحوصات النظر</h2><p>تسجيل الفحوصات والوصفات</p></button>
-<button class="tile" data-module="conversion"><div class="ico">🔄</div><h2>تحويل المقاسات</h2><p>تحويل مقاس النظارة إلى عدسات لاصقة</p></button>
+<button class="tile" data-module="sales"><div class="ico">🧾</div><h2>المبيعات والفواتير</h2><p>تسجيل الفواتير ومبالغها</p></button>
+<button class="tile" data-module="exams"><div class="ico">👓</div><h2>فحوصات النظر</h2><p>تسجيل الوصفات ونتائج الفحص</p></button>
+<button class="tile" data-module="conversion"><div class="ico">🔄</div><h2>تحويل المقاسات</h2><p>تحويل تقريبي من النظارة للعدسة</p></button>
 <button class="tile" data-module="stock"><div class="ico">📦</div><h2>المخزون</h2><p>الإطارات والعدسات والمنتجات</p></button>
 <button class="tile" data-module="customers"><div class="ico">👥</div><h2>العملاء</h2><p>ملفات العملاء وسجلهم</p></button>
-<button class="tile" data-module="staff"><div class="ico">🧑‍💼</div><h2>الموظفون والدوام</h2><p>إدارة الموظفين والحضور</p></button>
+<button class="tile" data-module="staff"><div class="ico">🧑‍💼</div><h2>الموظفون والدوام</h2><p>إدارة بيانات الموظفين</p></button>
 <button class="tile" data-module="branches"><div class="ico">🏬</div><h2>الفروع</h2><p>شارع جلال · الأقصى · النص</p></button>
-<button class="tile" data-module="reports"><div class="ico">📊</div><h2>التقارير</h2><p>ملخصات الأداء والمبيعات</p></button>
-</section><section id="module-panel" class="panel"><h2></h2><p></p><div class="notice">هذه واجهة أولية للقسم. سيتم تفعيل حفظ البيانات والصلاحيات بعد ربط Firebase واختبارها.</div><p><button id="close-panel" type="button">إغلاق القسم</button></p></section></main>
-<footer>© Shawali Optical</footer><script src="app.js" defer></script></body></html>
+<button class="tile" data-module="reports"><div class="ico">📊</div><h2>التقارير</h2><p>ملخصات المبيعات والسجلات</p></button>
+</section>
+<div class="toolbar"><button class="secondary" id="attendance">تسجيل حضور</button><button class="secondary" id="export-data">تصدير نسخة احتياطية</button><label class="secondary">استيراد نسخة<input id="import-data" type="file" accept="application/json" hidden></label></div>
+<section id="module-panel" hidden><button class="secondary" id="close-panel">إغلاق</button><h2 id="module-title"></h2><form id="module-form"></form><div id="module-list"></div></section>
+</main><footer>© Shawali Optical · نموذج أولي محلي</footer><script src="app.js" defer></script></body></html>
