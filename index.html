@@ -1,8 +1,45 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f3ea"><title>Shawali Optical | شوالي للبصريات</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"></head><body>
-<header><div><div class="brand">SHAWALI OPTICAL</div><div class="muted">مركز شوالي للبصريات</div></div><div id="account-box" class="muted"><span id="signed-user"></span> <span id="role-label"></span> <button id="logout" class="secondary" type="button">تسجيل الخروج</button></div></header>
-<section id="login-screen" class="login-wrap"><form id="login-form" class="login-card"><div class="brand">SHAWALI OPTICAL</div><h1>تسجيل الدخول</h1><p class="muted">نظام إدارة مركز شوالي للبصريات</p><label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required></label><label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">دخول</button><p id="login-error" class="error" role="alert"></p></form></section>
-<main id="app-screen" hidden><section class="welcome"><h1>لوحة التحكم</h1><p class="muted">إدارة الفروع والعمليات اليومية · العملة: الشيكل ₪</p></section>
-<div class="stats"><article><span>الفواتير</span><b id="summary-sales">0</b></article><article><span>العملاء</span><b id="summary-customers">0</b></article><article><span>كمية المخزون</span><b id="summary-stock">0</b></article><article><span>الفحوصات</span><b id="summary-exams">0</b></article></div>
-<section class="grid"><button class="tile" data-module="sales"><div class="ico">🧾</div><h2>المبيعات والفواتير</h2><p>تسجيل الفواتير ومبالغها</p></button><button class="tile" data-module="exams"><div class="ico">👓</div><h2>فحوصات النظر</h2><p>تسجيل الوصفات ونتائج الفحص</p></button><button class="tile" data-module="conversion"><div class="ico">🔄</div><h2>تحويل المقاسات</h2><p>تحويل تقريبي من النظارة للعدسة</p></button><button class="tile" data-module="stock"><div class="ico">📦</div><h2>المخزون</h2><p>الإطارات والعدسات والمنتجات</p></button><button class="tile" data-module="customers"><div class="ico">👥</div><h2>العملاء</h2><p>ملفات العملاء وسجلهم</p></button><button class="tile" data-module="staff"><div class="ico">🧑‍💼</div><h2>الموظفون</h2><p>بيانات الموظفين</p></button><button class="tile" data-module="branches"><div class="ico">🏬</div><h2>الفروع</h2><p>شارع جلال · الأقصى · النص</p></button><button class="tile" data-module="reports"><div class="ico">📊</div><h2>التقارير</h2><p>ملخصات المبيعات والسجلات</p></button></section>
-<div class="toolbar"><button class="secondary" id="attendance">تسجيل حضور</button><button class="secondary" id="export-data">تصدير نسخة احتياطية</button></div>
-<section id="module-panel" hidden><button class="secondary" id="close-panel">إغلاق</button><h2 id="module-title"></h2><form id="module-form"></form><div id="module-list"></div></section></main><footer>© Shawali Optical</footer><script type="module" src="app.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f7f8"><title>Shawali Optical | شوالي للبصريات</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand-wrap"><div class="brand-mark">S</div><div><div class="brand">SHAWALI OPTICAL</div><div class="muted">مركز شوالي للبصريات</div></div></div>
+  <div id="account-box"><span id="signed-user"></span><span id="role-label"></span><button id="logout" class="text-button" type="button">خروج</button></div>
+</header>
+<section id="login-screen" class="login-wrap">
+<form id="login-form" class="login-card"><div class="brand-mark large">S</div><div class="brand">SHAWALI OPTICAL</div><h1>تسجيل الدخول</h1><p class="muted">نظام إدارة مركز شوالي للبصريات</p>
+<label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required></label>
+<label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label>
+<button class="primary" type="submit">دخول إلى النظام</button><p id="login-error" class="error" role="alert"></p></form></section>
+<main id="app-screen" hidden>
+<section class="hero"><div><span class="eyebrow">لوحة إدارة المركز</span><h1>أهلاً بك في شوالي</h1><p>إدارة يومك وفروعك من مكان واحد</p></div><div class="hero-emblem">✦</div></section>
+<section class="stats">
+<article><span>إجمالي الفواتير</span><b id="summary-sales">0</b><small>عمليات البيع</small></article>
+<article><span>المرضى والعملاء</span><b id="summary-customers">0</b><small>ملفات مسجلة</small></article>
+<article><span>المخزون</span><b id="summary-stock">0</b><small>قطعة متوفرة</small></article>
+<article><span>الفحوصات</span><b id="summary-exams">0</b><small>سجل فحص</small></article>
+</section>
+<section class="section-heading"><div><span class="gold-line"></span><h2>العمليات السريعة</h2></div><span class="muted">اختر الخدمة المطلوبة</span></section>
+<section class="grid">
+<button class="tile" data-module="customers"><span class="tile-icon purple">♙+</span><h2>مريض جديد</h2><p>إضافة مريض وفتح ملفه</p><span class="tile-arrow">←</span></button>
+<button class="tile" data-module="sales"><span class="tile-icon orange">▣</span><h2>بيع جديد</h2><p>تسجيل البيع وطباعة الفاتورة</p><span class="tile-arrow">←</span></button>
+<button class="tile" data-module="customers"><span class="tile-icon violet">⌕</span><h2>بحث عن مريض</h2><p>الملف والفحوصات السابقة</p><span class="tile-arrow">←</span></button>
+<button class="tile" data-module="exams"><span class="tile-icon teal">◉</span><h2>فحص نظر جديد</h2><p>تسجيل الوصفة ونتائج الفحص</p><span class="tile-arrow">←</span></button>
+<button class="tile" data-module="stock"><span class="tile-icon orange">▤</span><h2>مخزون النظارات</h2><p>الإطارات والنظارات الشمسية</p><span class="tile-arrow">←</span></button>
+<button class="tile" data-module="stock"><span class="tile-icon coral">◉</span><h2>مخزون العدسات</h2><p>الكميات والدرجات والطلبات</p><span class="tile-arrow">←</span></button>
+<button class="tile" data-module="conversion"><span class="tile-icon mint">⇄</span><h2>تحويل المقاسات</h2><p>من مقاس النظارة إلى العدسة</p><span class="tile-arrow">←</span></button>
+<button class="tile" data-module="reports"><span class="tile-icon blue">▥</span><h2>الإحصاءات</h2><p>المبيعات والفحوصات والأداء</p><span class="tile-arrow">←</span></button>
+<button class="tile" data-module="staff"><span class="tile-icon mint">♧</span><h2>الموظفون</h2><p>إدارة الموظفين والصلاحيات</p><span class="tile-arrow">←</span></button>
+<button class="tile" data-module="branches"><span class="tile-icon blue">⌂</span><h2>الفروع</h2><p>إدارة فروع المركز</p><span class="tile-arrow">←</span></button>
+</section>
+<section class="toolbar"><button class="secondary" id="attendance">تسجيل الحضور</button><button class="secondary" id="export-data">تصدير نسخة احتياطية</button></section>
+<section id="module-panel" hidden><div class="panel-head"><div><span class="eyebrow">إدارة المركز</span><h2 id="module-title"></h2></div><button class="close-button" id="close-panel" type="button" aria-label="إغلاق">×</button></div><form id="module-form"></form><div id="module-list"></div></section>
+</main>
+<nav class="bottom-nav" id="bottom-nav" hidden><button class="active" data-nav="home">⌂<span>الرئيسية</span></button><button data-module="reports">▥<span>الإحصاءات</span></button><button data-module="exams">◉<span>الفحوصات</span></button><button data-module="customers">♙<span>المرضى</span></button></nav>
+<footer>© Shawali Optical · نظام إدارة المركز</footer>
+<script type="module" src="app.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body></html>
