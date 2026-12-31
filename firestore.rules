@@ -18,10 +18,8 @@ service cloud.firestore {
     }
 
     match /{collection}/{docId} {
-      allow read: if activeUser() && (admin() || resource.data.branch == profile().branch);
-      allow create: if activeUser() && (admin() || request.resource.data.branch == profile().branch);
-      allow update: if activeUser() && (admin() || (resource.data.branch == profile().branch && request.resource.data.branch == profile().branch));
-      allow delete: if admin();
+      allow read, write: if collection != "users" && activeUser() && (admin() || resource.data.branch == profile().branch);
+
     }
   }
 }
