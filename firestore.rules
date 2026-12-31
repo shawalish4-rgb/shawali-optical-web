@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function activeUser() { return signedIn() && profile().active == true; }
+    function admin() { return activeUser() && profile().role == "admin"; }
+    function sameBranch(data) {
+      return admin() || (activeUser() && profile().branch != "all" && data.branch == profile().branch);
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || admin());
+      // Role, active status and branch assignment are managed by the owner in Firebase Console.
+      allow create, update, delete: if admin();
+    }
+
+    match /{collection}/{docId} {
+      allow read: if activeUser() && (admin() || resource.data.branch == profile().branch);
+      allow create: if activeUser() && (admin() || request.resource.data.branch == profile().branch);
+      allow update: if activeUser() && (admin() || (resource.data.branch == profile().branch && request.resource.data.branch == profile().branch));
+      allow delete: if admin();
+    }
+  }
+}
