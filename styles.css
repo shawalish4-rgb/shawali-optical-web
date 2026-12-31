@@ -30,3 +30,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .patient-note b{font-size:12px;color:#87692d}.patient-note p{font-size:12px;margin:5px 0 0;color:#5e5b53;white-space:pre-wrap}
 .patient-section-title{font-size:16px;margin:22px 0 9px}
 @media(max-width:560px){.patient-details{grid-template-columns:repeat(2,minmax(0,1fr))}.patient-profile h3{font-size:17px}}
+
+/* Director identity under the optical center brand */
+.brand-director{display:flex;flex-direction:column;gap:1px;margin-top:3px;line-height:1.45}.director-title{font-size:10px;font-weight:600;color:#9a7a3c}.director-name{font-size:12px;font-weight:800;color:#17384a}.login-director{align-items:center;margin:8px 0 16px;text-align:center}.login-director .director-title{font-size:11px}.login-director .director-name{font-size:14px}@media(max-width:520px){.app-header{height:auto;min-height:78px;padding:10px 12px}.brand-director .director-name{font-size:10px}.brand-director .director-title{font-size:9px}.brand-wrap{gap:8px}.brand{font-size:15px}}
