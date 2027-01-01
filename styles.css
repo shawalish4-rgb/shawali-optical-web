@@ -1216,3 +1216,64 @@ th{background:#edf0f6!important;color:var(--navy)!important}
  #module-list:has(.patient-hero) .patient-papers{padding:13px;gap:10px}
  #module-list:has(.patient-hero) .patient-papers button{min-height:130px}
 }
+
+
+/* Patient directory and search — reference screenshot */
+.patient-search-shell{
+ display:flex;align-items:center;gap:14px;width:100%;min-height:88px;
+ background:#fff;border:1px solid #e0e8ef;border-radius:48px;
+ padding:0 25px;margin:28px 0 10px;
+ box-shadow:0 3px 8px rgba(35,65,86,.06);
+ direction:rtl;
+}
+.patient-search-shell input{
+ flex:1;min-width:0;border:0!important;outline:0!important;
+ background:transparent!important;box-shadow:none!important;
+ padding:12px 0!important;margin:0!important;
+ font-size:21px!important;color:#26394d!important;text-align:right;
+}
+.patient-search-shell input::placeholder{color:#a6a9ad}
+.patient-search-icon{font-size:34px;color:#74869a;line-height:1}
+.patient-mic{font-size:27px;color:#347d98}
+.patient-search-count{font-size:13px;color:#8292a2;margin:12px 8px 18px;text-align:right}
+.patient-directory{display:grid;gap:22px;padding:4px 0 100px}
+.patient-directory-card{
+ width:100%;min-height:146px;display:flex;align-items:center;gap:13px;
+ padding:18px 19px;background:#fff;border:1px solid #dfe7ee;
+ border-radius:29px;box-shadow:0 4px 9px rgba(35,65,86,.055);
+ direction:rtl;text-align:right;color:#142c3c;
+}
+.patient-directory-avatar{
+ width:83px;height:83px;flex:0 0 83px;border-radius:50%;
+ display:grid;place-items:center;font-size:27px;font-weight:800;
+ background:#e2ebfa;color:#31527e;
+}
+.patient-directory-avatar.tone-1{background:#f7f1df;color:#8a743b}
+.patient-directory-avatar.tone-2{background:#f9eee4;color:#855a39}
+.patient-directory-avatar.tone-3{background:#eee2f7;color:#78529c}
+.patient-directory-avatar.tone-4{background:#e2f1e8;color:#428d5b}
+.patient-directory-info{flex:1;min-width:0;display:grid;gap:7px}
+.patient-directory-info b{font-size:23px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.patient-directory-info small{font-size:17px;color:#71839a}
+.patient-directory-date{display:grid;gap:5px;text-align:center;background:#e5f4f8;color:#347e98;border-radius:35px;padding:10px 13px;white-space:nowrap}
+.patient-directory-date b{font-size:16px}
+.patient-directory-date small{font-size:12px}
+.patient-directory-glasses{
+ width:74px;height:74px;flex:0 0 74px;border-radius:50%;
+ display:grid;place-items:center;background:#e2f2e8;color:#4ca465;font-size:31px
+}
+.patient-empty{padding:30px;text-align:center}
+@media(max-width:560px){
+ .patient-search-shell{min-height:76px;margin:23px 0 8px;padding:0 19px;gap:10px}
+ .patient-search-shell input{font-size:17px!important}
+ .patient-search-icon{font-size:29px}
+ .patient-mic{font-size:23px}
+ .patient-directory{gap:17px}
+ .patient-directory-card{min-height:118px;padding:13px 12px;gap:9px;border-radius:25px}
+ .patient-directory-avatar{width:60px;height:60px;flex-basis:60px;font-size:20px}
+ .patient-directory-info b{font-size:17px}
+ .patient-directory-info small{font-size:13px}
+ .patient-directory-date{padding:8px 9px}
+ .patient-directory-date b{font-size:12px}
+ .patient-directory-glasses{width:52px;height:52px;flex-basis:52px;font-size:24px}
+}
