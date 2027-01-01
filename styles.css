@@ -971,3 +971,41 @@ th{background:#edf0f6!important;color:var(--navy)!important}
 }
 .exam-entry-eye label{direction:rtl;text-align:right}
 .exam-entry-eye input::placeholder{direction:ltr;text-align:left}
+
+
+/* Patient profile reference layout */
+.patient-exam-card{padding:18px!important;border-radius:26px!important}
+.patient-exam-head{flex-direction:row;align-items:center}
+.patient-exam-actions button{width:42px;height:42px;background:#edf1f5!important;color:#587087!important}
+.patient-rx-reference{grid-template-rows:auto auto auto;overflow:visible!important;min-width:0!important;padding:13px!important}
+.patient-rx-reference>div{grid-template-columns:54px repeat(5,minmax(38px,1fr));min-width:0!important;gap:3px}
+.patient-rx-reference .rx-head{font-size:11px}
+.patient-rx-reference>div:not(.rx-head) b{font-size:clamp(12px,3.5vw,17px);white-space:normal}
+.patient-rx-reference .rx-eye{font-size:11px}
+.patient-exam-tools{display:grid;gap:10px;justify-items:end;margin-top:14px}
+.patient-exam-tools button{border:1px solid #cbd9e1;background:#fff;color:#327b98;border-radius:30px;padding:12px 17px;font-weight:800;font-size:14px}
+.patient-purchases{display:grid;gap:10px}
+.patient-purchases article{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;background:#fff;border:1px solid #e0e7ed;border-radius:22px;padding:16px}
+.patient-purchases article div{display:grid;gap:4px}
+.patient-purchases article b{font-size:16px;color:#26394d}
+.patient-purchases article small{font-size:12px;color:#8290a0}
+.patient-purchases article>strong{font-size:18px;color:#26394d}
+.patient-purchases .paid-state{grid-column:1/-1;color:#32849a!important;font-weight:700}
+.patient-papers{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff;border:1px solid #e1e8ee;border-radius:25px;padding:18px}
+.patient-papers button{min-height:145px;border:0;border-radius:22px;background:#e5f3f8;color:#347d98;display:grid;place-content:center;gap:12px;font-size:30px}
+.patient-papers button b{font-size:16px}
+.patient-papers p{grid-column:1/-1;color:#8797a8;line-height:1.8;margin:0;font-size:14px}
+.patient-feature-list{gap:12px}
+.patient-feature{background:linear-gradient(110deg,#e9f7fb,#fff)!important;border:1.5px solid #b8d4df!important;border-radius:23px!important;min-height:94px}
+.patient-feature .feature-symbol{border-radius:18px}
+.patient-feature-detail{padding:13px 17px;background:#f3f8fa;border-radius:16px;color:#63798a;line-height:1.8}
+@media(max-width:560px){
+ .patient-exam-card{padding:13px!important}
+ .patient-rx-reference{padding:10px!important}
+ .patient-rx-reference>div{grid-template-columns:39px repeat(5,minmax(34px,1fr));gap:2px}
+ .patient-rx-reference .rx-head{font-size:9px}
+ .patient-rx-reference>div:not(.rx-head) b{font-size:12px}
+ .patient-exam-tools button{font-size:12px;padding:10px 13px}
+ .patient-papers{padding:13px;gap:10px}
+ .patient-papers button{min-height:125px}
+}
