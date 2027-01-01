@@ -75,20 +75,21 @@ function renderList(){
  current==="sales"?'<button class="secondary" data-print="__ID__" type="button">طباعة الفاتورة</button>'+(profile.role==="admin"?' <button class="danger" data-delete="__ID__">حذف</button>':''):
  (profile.role==="admin"?'<button class="danger" data-delete="__ID__">حذف</button>':'—');
  const normalize=value=>String(value??"").toLocaleLowerCase("ar").replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
- const searchMarkup=current==="customers"?'<label class="patient-search-label">بحث بالاسم أو رقم الهاتف<input id="patient-search" type="search" autocomplete="off" placeholder="اكتب اسم المريض أو رقم الهاتف"></label><p id="patient-search-count" class="muted" aria-live="polite"></p>':"";
+ const searchMarkup=current==="customers"?'<div class="patient-search-shell"><span class="patient-search-icon">⌕</span><input id="patient-search" type="search" autocomplete="off" placeholder="ابحث باسم المريض أو رقم الهاتف..."><span class="patient-mic">♩</span></div><p id="patient-search-count" class="patient-search-count" aria-live="polite"></p>':"";
  $("#module-list").innerHTML=searchMarkup+'<div id="records-table-area"></div>';
  const area=$("#records-table-area");
  const draw=(term="")=>{
   const q=normalize(term);
   const filtered=current==="customers"&&q?rows.filter(r=>normalize([r.name,r.phone].join(" ")).includes(q)):rows;
-  if($("#patient-search-count"))$("#patient-search-count").textContent=current==="customers"?(q?"نتائج البحث: "+filtered.length+" من "+rows.length:"عدد المرضى: "+rows.length):"";
-  area.innerHTML=filtered.length?'<div class="table-wrap"><table><thead><tr>'+d.fields.map(f=>'<th>'+esc(f[1])+'</th>').join("")+(current==="payroll"?'<th>صافي الراتب ₪</th>':"")+'<th>إجراء</th></tr></thead><tbody>'+filtered.map(r=>'<tr class="'+(current==="customers"?"patient-click-row":"")+'" '+(current==="customers"?'data-patient-id="'+esc(r.id)+'" tabindex="0" role="button" aria-label="فتح ملف '+esc(r.name)+'"':"")+'>'+d.fields.map(f=>'<td>'+esc(r[f[0]])+'</td>').join("")+(current==="payroll"?'<td><b>'+esc(Number(r.net||0).toFixed(2))+'</b></td>':"")+'<td>'+action.replaceAll("__ID__",esc(r.id))+'</td></tr>').join("")+'</tbody></table></div>':'<p class="muted">'+(q?"لا توجد نتائج مطابقة للاسم أو رقم الهاتف.":"لا توجد سجلات بعد.")+'</p>';
+  if($("#patient-search-count"))$("#patient-search-count").textContent=q?"نتائج البحث "+filtered.length+" من "+rows.length:"عدد المرضى "+rows.length;
+  if(current==="customers"){
+   const ordered=[...filtered].sort((x,y)=>String(y.createdAt||"").localeCompare(String(x.createdAt||"")));
+   area.innerHTML=ordered.length?'<div class="patient-directory">'+ordered.map((r,i)=>'<button class="patient-directory-card" type="button" data-patient-id="'+esc(r.id)+'"><span class="patient-directory-avatar tone-'+(i%5)+'">'+esc((r.name||"م").trim().slice(0,2))+'</span><span class="patient-directory-info"><b>'+esc(r.name||"مريض")+'</b><small>الفحص الأول</small></span><span class="patient-directory-date">'+(r.nextVisit?'<b>'+esc(r.nextVisit)+'</b>': '<b>›</b>')+'<small>●</small></span><span class="patient-directory-glasses">♧</span></button>').join("")+'</div>':'<p class="muted patient-empty">'+(q?"لا توجد نتائج مطابقة للاسم أو رقم الهاتف.":"لا توجد سجلات مرضى بعد.")+'</p>';
+   area.querySelectorAll("[data-patient-id]").forEach(row=>row.onclick=()=>renderCustomerProfile(row.dataset.patientId));
+   return;
+  }
+  area.innerHTML=filtered.length?'<div class="table-wrap"><table><thead><tr>'+d.fields.map(f=>'<th>'+esc(f[1])+'</th>').join("")+(current==="payroll"?'<th>صافي الراتب ₪</th>':"")+'<th>إجراء</th></tr></thead><tbody>'+filtered.map(r=>'<tr>'+d.fields.map(f=>'<td>'+esc(r[f[0]])+'</td>').join("")+(current==="payroll"?'<td><b>'+esc(Number(r.net||0).toFixed(2))+'</b></td>':"")+'<td>'+action.replaceAll("__ID__",esc(r.id))+'</td></tr>').join("")+'</tbody></table></div>':'<p class="muted">لا توجد سجلات بعد.</p>';
   area.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>renderCustomerProfile(b.dataset.view));
-  area.querySelectorAll("[data-patient-id]").forEach(row=>{
-   const open=()=>renderCustomerProfile(row.dataset.patientId);
-   row.addEventListener("click",e=>{if(e.target.closest("button,a"))return;open();});
-   row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
-  });
   area.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const row=rows.find(x=>x.id===b.dataset.edit);if(!row)return;editingRecordId=row.id;$("#module-title").textContent="تعديل · "+definitions[current].title;$("#module-form").hidden=false;$("#module-form").innerHTML=definitions[current].fields.map(fieldMarkup).join("")+'<button class="primary" type="submit">حفظ التعديلات</button>';for(const [name,value] of Object.entries(row)){const control=$("#module-form").elements.namedItem(name);if(control&&typeof value!=="object")control.value=value??"";}$("#module-form").scrollIntoView({behavior:"smooth",block:"center"});});
   area.querySelectorAll("[data-print]").forEach(b=>b.onclick=()=>printInvoice(b.dataset.print));
   area.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(confirm("حذف هذا السجل؟")){try{await deleteDoc(doc(dbx,current,b.dataset.delete));records[current]=records[current].filter(x=>x.id!==b.dataset.delete);renderList();renderHome();}catch(e){alert("تعذر الحذف: "+e.message);}}});
