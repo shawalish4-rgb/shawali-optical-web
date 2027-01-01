@@ -590,3 +590,12 @@ body:has(#app-screen:not([hidden])) main{max-width:1280px;padding:0 48px;margin:
 @media(max-width:680px){
  .home-summary .summary-card{min-height:120px;padding-top:14px;padding-bottom:14px}
 }
+
+
+/* Dashboard summary cards: visibly shorter height */
+.home-summary .summary-card{height:170px;min-height:170px;padding-block:18px}
+@media(max-width:680px){
+ .home-summary .summary-card{height:108px;min-height:108px;padding:12px 15px}
+ .home-summary .summary-card b{font-size:34px}
+ .home-summary .summary-chevron{top:9px;font-size:24px}
+}
