@@ -516,3 +516,29 @@ body:has(#app-screen:not([hidden])){background:#f1f6f8}
 .tile-icon{width:54px;height:54px;font-size:24px;border-radius:16px}
 @media(max-width:680px){.tile-icon{width:52px;height:52px;font-size:23px;border-radius:15px}}
 @media(max-width:390px){.tile-icon{width:47px;height:47px;font-size:21px;border-radius:14px}}
+
+
+/* Refined Arabic typography: IBM Plex Sans Arabic */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+html,body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif}
+body{font-size:13px}
+.hero-greeting{font-size:12px}
+.hero-title h1{font-size:clamp(20px,3.7vw,30px);font-weight:600;letter-spacing:0}
+.hero-date{font-size:10px}
+.summary-card b{font-size:30px;font-weight:600}
+.summary-card span:not(.summary-chevron):not(.summary-watermark){font-size:11px;font-weight:600}
+.section-heading h2{font-size:19px;font-weight:600}
+.customize-button{font-size:12px}
+.tile h2{font-size:15px;font-weight:600;letter-spacing:0}
+.tile p{font-size:10px;font-weight:400;line-height:1.55}
+.bottom-nav button{font-size:19px;font-weight:500}
+.bottom-nav button span{font-size:10px}
+@media(max-width:680px){
+ .hero-title h1{font-size:clamp(19px,5vw,26px)}
+ .summary-card b{font-size:29px}
+ .summary-card span:not(.summary-chevron):not(.summary-watermark){font-size:11px}
+ .section-heading h2{font-size:18px}
+ .tile h2{font-size:14px}
+ .tile p{font-size:9px}
+ .bottom-nav button span{font-size:9px}
+}
