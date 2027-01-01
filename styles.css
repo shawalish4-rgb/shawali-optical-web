@@ -510,3 +510,9 @@ body:has(#app-screen:not([hidden])){background:#f1f6f8}
  .tile-icon{width:54px;height:54px;font-size:25px}
  .tile h2{font-size:15px}.tile p{font-size:10px}
 }
+
+
+/* Slightly smaller quick-action icons inside dashboard tiles */
+.tile-icon{width:54px;height:54px;font-size:24px;border-radius:16px}
+@media(max-width:680px){.tile-icon{width:52px;height:52px;font-size:23px;border-radius:15px}}
+@media(max-width:390px){.tile-icon{width:47px;height:47px;font-size:21px;border-radius:14px}}
