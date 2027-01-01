@@ -865,3 +865,26 @@ body:has(#app-screen:not([hidden])) main{max-width:1280px;padding:0 48px;margin:
 @media(max-width:390px){
  .grid.dashboard-grid .tile-icon.icon-sprite{width:62px!important;height:62px!important;min-width:62px!important}
 }
+
+
+/* Large-screen 4K layout: preserve readable dashboard proportions */
+@media (min-width:1600px){
+  main{max-width:1760px!important;padding-left:42px!important;padding-right:42px!important;margin:34px auto!important}
+  .hero{padding:34px 42px!important;border-radius:30px!important}
+  .hero h1{font-size:34px!important}
+  .section-heading h2{font-size:27px!important}
+  .grid.dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px!important}
+  .grid.dashboard-grid .tile{min-height:250px!important;padding:25px 20px!important;border-radius:28px!important}
+  .grid.dashboard-grid .tile-icon.icon-sprite{width:104px!important;height:104px!important;min-width:104px!important;border-radius:26px!important}
+  .grid.dashboard-grid .tile h2{font-size:21px!important}
+  .grid.dashboard-grid .tile p{font-size:15px!important}
+  .stats{gap:20px!important}
+  .stats article{padding:22px 25px!important}
+  .stats b{font-size:34px!important}
+  footer{font-size:14px!important}
+}
+@media (min-width:2400px){
+  main{max-width:2100px!important}
+  .grid.dashboard-grid .tile{min-height:280px!important}
+  .grid.dashboard-grid .tile-icon.icon-sprite{width:120px!important;height:120px!important;min-width:120px!important}
+}
