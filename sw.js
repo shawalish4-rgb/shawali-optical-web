@@ -1,8 +1,8 @@
-const CACHE="shawali-optical-shell-v52";
+const CACHE="shawali-optical-shell-v53";
 const ASSETS=[
  "./",
  "./index.html?v=patient-directory-screen-20270110",
- "./styles.css?v=black-green-home-20270112",
+ "./styles.css?v=monochrome-black-white-20270113",
  "./app.js?v=black-green-home-20270112",
  "./manifest.webmanifest",
  "./icons/quick-actions.webp",
