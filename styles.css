@@ -888,3 +888,51 @@ body:has(#app-screen:not([hidden])) main{max-width:1280px;padding:0 48px;margin:
   .grid.dashboard-grid .tile{min-height:280px!important}
   .grid.dashboard-grid .tile-icon.icon-sprite{width:120px!important;height:120px!important;min-width:120px!important}
 }
+
+
+/* Shawali complete navy, white and mauve site theme */
+:root{
+ color-scheme:light;
+ --navy:#172746;--navy-deep:#101c35;--navy-soft:#e9edf5;
+ --mauve:#9272b8;--mauve-deep:#72518f;--mauve-soft:#f0eaf6;
+ --gold:var(--mauve);--gold-dark:var(--mauve-deep);--gold-soft:var(--mauve-soft);
+ --teal:var(--navy);--teal-dark:var(--navy-deep);
+ --line:#dfe3ed;--card:#fff;--muted:#788198;
+ color:var(--navy);background:#f5f6fa
+}
+body,main,#app-screen{background:#f5f6fa!important;color:var(--navy)!important}
+.app-header,.bottom-nav,.tile,.stats article,#module-panel,.login-card,.settings-panel,.exam-record-card,.patient-detail,.summary-card{
+ background:#fff!important;border-color:var(--line)!important;color:var(--navy)!important
+}
+.app-header{border-bottom:1px solid var(--line)!important}
+.brand-mark{background:linear-gradient(145deg,#a98acb,#72518f)!important;color:#fff!important;box-shadow:0 5px 14px #72518f30!important}
+.brand,.director-title,.eyebrow,.stats b,.patient-note b{color:var(--mauve-deep)!important}
+.director-name,.section-heading h2,.tile h2,.panel-head h2,.patient-profile h3,.exam-date b{color:var(--navy)!important}
+.hero{background:linear-gradient(120deg,#172746 0%,#263b60 100%)!important;color:#fff!important;border:1px solid #34486a!important}
+.hero p{color:#e1e6f0!important}.eyebrow,.hero-emblem{color:#d4c1e8!important}
+.gold-line{background:var(--mauve)!important}
+.tile:hover,.grid.dashboard-grid .tile:hover{border-color:var(--mauve)!important;box-shadow:0 10px 24px #72518f20!important}
+.grid.dashboard-grid .tile h2,.tile h2{color:var(--navy)!important}
+.grid.dashboard-grid .tile p,.tile p,.muted,.stats article span,footer{color:#788198!important}
+.primary{background:linear-gradient(135deg,#9272b8,#72518f)!important;color:#fff!important}
+.secondary,.text-button,.close-button,.customize-button{background:var(--mauve-soft)!important;color:var(--mauve-deep)!important;border-color:#dfd2eb!important}
+.danger{background:#f8e9ed!important;color:#a34460!important}
+input,select,textarea{background:#fff!important;border-color:#dce1eb!important;color:var(--navy)!important}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline-color:#bca6d4!important;border-color:var(--mauve)!important}
+th{background:#edf0f6!important;color:var(--navy)!important}
+.bottom-nav button{color:#7a849a!important}
+.bottom-nav button.active{background:var(--mauve-soft)!important;color:var(--mauve-deep)!important}
+.patient-profile,.exam-measure-grid{background:#edf0f6!important;border-color:var(--line)!important}
+.patient-avatar{background:linear-gradient(145deg,#a98acb,#72518f)!important}
+.patient-detail b,.exam-measure-row b{color:var(--navy)!important}
+.patient-note,.exam-extra{background:#f1edf6!important;border-color:#dfd2eb!important}
+.exam-icon-btn{background:#e9edf5!important;color:var(--navy)!important}
+.exam-icon-btn.print,.eye-tag.os{background:#eee7f5!important;color:var(--mauve-deep)!important}
+.eye-tag.od{background:#e6ebf4!important;color:#334b75!important}
+.exam-pill{border-color:#d9d0e5!important;color:var(--mauve-deep)!important}
+.stock-alert{background:#f1edf6!important;border-color:#dfd2eb!important;border-right-color:var(--mauve)!important;color:var(--navy)!important}
+.stock-alert b{color:var(--mauve-deep)!important}
+.stock-expired{background:#f8e9ed!important;border-color:#efcdd7!important;border-right-color:#a34460!important}
+#login-screen.login-wrap{background:#f5f6fa!important;background-image:none!important}
+#login-screen .login-card{background:#fff!important;border-color:var(--line)!important}
+.tile-icon:not(.icon-sprite){background:linear-gradient(145deg,#a98acb,#72518f)!important;color:#fff!important}
