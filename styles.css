@@ -961,3 +961,13 @@ th{background:#edf0f6!important;color:var(--navy)!important}
  .exam-entry-shell input,.exam-entry-shell select{padding:10px;font-size:13px}
 }
 @media(max-width:360px){.exam-entry-grid,.exam-entry-eye .exam-entry-grid{grid-template-columns:1fr}}
+
+
+/* Optical prescription values must read left-to-right */
+.exam-entry-eye input,.exam-entry-eye select,
+.exam-entry-shell input[name="pd"],.exam-entry-shell input[name="va"],
+.exam-entry-shell input[name="nearVa"],.exam-entry-shell input[name="iop"]{
+ direction:ltr!important;text-align:left!important;font-variant-numeric:tabular-nums;
+}
+.exam-entry-eye label{direction:rtl;text-align:right}
+.exam-entry-eye input::placeholder{direction:ltr;text-align:left}
