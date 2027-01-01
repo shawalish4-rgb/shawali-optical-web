@@ -557,3 +557,29 @@ body{font-size:13px}
  .grid.dashboard-grid .tile h2{font-size:11px}
  .grid.dashboard-grid .tile p{font-size:8px}
 }
+
+
+/* Summary statistic cards — close recreation of the supplied reference */
+body:has(#app-screen:not([hidden])) main{max-width:1280px;padding:0 48px;margin:0 auto}
+.hero{min-height:200px;margin:0 -48px;padding:34px 48px 58px;border-radius:0 0 58px 58px}
+.home-summary{margin:-118px 0 34px;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.summary-card{min-height:220px;padding:30px 38px;border-radius:52px;box-shadow:0 5px 16px #18384a0d}
+.summary-card div{gap:5px}
+.summary-card b{font-size:70px;font-weight:700;line-height:1.05}
+.summary-card span:not(.summary-chevron):not(.summary-watermark){font-size:31px;font-weight:700;line-height:1.35}
+.summary-chevron{top:25px;left:31px;font-size:42px;font-weight:400}
+.summary-exams .summary-watermark{left:20px;bottom:8px;font-size:112px;line-height:1;color:#ffffff25}
+.summary-review{background:#fff3dc;border-color:#f5e8d2}
+.summary-exams{background:linear-gradient(130deg,#078ca5,#08788e);border-color:#07869a}
+.summary-all{background:#fff;border-color:#e0e6eb}
+.summary-overdue{background:#fff0eb;border-color:#f7e6df}
+@media(max-width:680px){
+ body:has(#app-screen:not([hidden])) main{padding:0 18px}
+ .hero{min-height:200px;margin:0 -18px;padding:30px 22px 58px;border-radius:0 0 42px 42px}
+ .home-summary{margin:-92px 0 28px;gap:10px}
+ .summary-card{min-height:132px;padding:18px 16px;border-radius:26px}
+ .summary-card b{font-size:38px}
+ .summary-card span:not(.summary-chevron):not(.summary-watermark){font-size:15px}
+ .summary-chevron{top:12px;left:14px;font-size:27px}
+ .summary-exams .summary-watermark{font-size:66px;left:7px;bottom:4px}
+}
