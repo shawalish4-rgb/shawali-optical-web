@@ -391,3 +391,21 @@ footer{color:#958d7e;padding:30px}
  .tile-arrow{font-size:16px;left:11px;bottom:8px}
 }
 @media(max-width:370px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:126px}}
+
+
+/* Extra-small tiles — second sizing pass */
+.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.tile{min-height:112px;padding:10px 12px;border-radius:14px}
+.tile-icon{width:34px;height:34px;border-radius:10px;font-size:17px}
+.tile h2{font-size:12px;margin:7px 0 2px;line-height:1.45}
+.tile p{font-size:10px;line-height:1.35;margin:0;max-width:95%}
+.tile-arrow{font-size:14px;left:10px;bottom:7px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tile{min-height:108px;padding:9px 10px;border-radius:13px}
+ .tile-icon{width:31px;height:31px;border-radius:9px;font-size:16px}
+ .tile h2{font-size:11px;margin-top:6px}
+ .tile p{font-size:9px;line-height:1.35}
+ .tile-arrow{font-size:13px;left:8px;bottom:6px}
+}
