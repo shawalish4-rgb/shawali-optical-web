@@ -1009,3 +1009,100 @@ th{background:#edf0f6!important;color:var(--navy)!important}
  .patient-papers{padding:13px;gap:10px}
  .patient-papers button{min-height:125px}
 }
+
+
+/* Reference screenshot palette — patient profile only */
+#module-list:has(.patient-hero){
+  color:#142c3c;
+}
+#module-list:has(.patient-hero) .patient-hero{
+  background:radial-gradient(circle at 96% 82%,#0c4355 0,transparent 34%),linear-gradient(125deg,#102a3e 0%,#0b2235 100%)!important;
+  border:0!important;border-radius:30px!important;color:#fff!important;
+  box-shadow:0 12px 28px rgba(13,42,61,.13)!important;
+}
+#module-list:has(.patient-hero) .patient-avatar-large{
+  background:#e4efff!important;color:#17466a!important;
+}
+#module-list:has(.patient-hero) .patient-edit-btn{
+  background:#263e53!important;color:#fff!important;
+}
+#module-list:has(.patient-hero) .patient-contact-actions a,
+#module-list:has(.patient-hero) .patient-contact-actions button{
+  background:#293f52!important;color:#fff!important;
+}
+#module-list:has(.patient-hero) .patient-contact-actions .whatsapp,
+#module-list:has(.patient-hero) .reminder-whatsapp{
+  background:#10a34d!important;color:#fff!important;
+}
+#module-list:has(.patient-hero) .patient-reminder{
+  background:#fff!important;border:1px solid #e2e9ed!important;border-radius:25px!important;
+  box-shadow:0 4px 14px rgba(30,57,76,.05)!important;
+}
+#module-list:has(.patient-hero) .reminder-icon{
+  background:#e2f4f8!important;color:#087f94!important;
+}
+#module-list:has(.patient-hero) .patient-quick-actions button:first-child{
+  background:#0d8fa5!important;color:#fff!important;
+}
+#module-list:has(.patient-hero) .patient-quick-actions button:nth-child(2){
+  background:#eef3f6!important;color:#142c3c!important;
+}
+#module-list:has(.patient-hero) .patient-feature{
+  background:linear-gradient(105deg,#e9f7fb,#fff)!important;
+  border:1.5px solid #a8cbd6!important;border-radius:23px!important;
+  box-shadow:0 3px 10px rgba(25,67,87,.04)!important;
+}
+#module-list:has(.patient-hero) .feature-symbol{
+  background:#087e91!important;color:#fff!important;border-radius:18px!important;
+}
+#module-list:has(.patient-hero) .feature-symbol.green{
+  background:#117f73!important;color:#fff!important;
+}
+#module-list:has(.patient-hero) .feature-symbol.blue{
+  background:#13a34e!important;color:#fff!important;
+}
+#module-list:has(.patient-hero) .feature-symbol.teal{
+  background:#096a7c!important;color:#fff!important;
+}
+#module-list:has(.patient-hero) .patient-section-title{
+  color:#142c3c!important;
+}
+#module-list:has(.patient-hero) .patient-section-title:before{
+  background:#f4b63e!important;
+}
+#module-list:has(.patient-hero) .patient-exam-card,
+#module-list:has(.patient-hero) .patient-purchases article,
+#module-list:has(.patient-hero) .patient-papers{
+  background:#fff!important;border:1px solid #dfe7ed!important;
+  border-radius:26px!important;box-shadow:0 5px 18px rgba(30,57,76,.05)!important;
+}
+#module-list:has(.patient-hero) .patient-exam-actions button{
+  background:#edf1f5!important;color:#5b7087!important;
+}
+#module-list:has(.patient-hero) .patient-rx-reference{
+  background:#edf1f5!important;border-radius:24px!important;
+}
+#module-list:has(.patient-hero) .patient-rx-reference .rx-head{
+  color:#77899e!important;
+}
+#module-list:has(.patient-hero) .patient-rx-reference>div:not(.rx-head) b{
+  color:#142c3c!important;
+}
+#module-list:has(.patient-hero) .patient-rx-reference .rx-eye.od{
+  background:#d5e3f0!important;color:#3275b2!important;
+}
+#module-list:has(.patient-hero) .patient-rx-reference .rx-eye.os{
+  background:#e8e0f7!important;color:#8064bd!important;
+}
+#module-list:has(.patient-hero) .patient-exam-tools button{
+  background:#fff!important;border:1.5px solid #cbd9e1!important;color:#347d98!important;
+}
+#module-list:has(.patient-hero) .patient-papers button{
+  background:#e4f3f8!important;color:#347d98!important;
+}
+#module-list:has(.patient-hero) .patient-balance{
+  background:#fff!important;border:1px solid #e1e8ed!important;
+}
+#module-list:has(.patient-hero) .patient-balance b{
+  color:#b46a43!important;
+}
