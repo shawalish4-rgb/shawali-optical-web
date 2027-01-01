@@ -14,11 +14,17 @@
 <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label>
 <button class="primary" type="submit">دخول إلى النظام</button><p id="login-error" class="error" role="alert"></p></form></section>
 <main id="app-screen" hidden>
-<section class="hero"><div><span class="eyebrow">SHAWALI OPTICAL · MANAGEMENT SUITE</span><h1>مرحباً بك في مركز شوالي</h1><p>إدارة المرضى والفحوصات والمبيعات والفروع من مساحة واحدة.</p></div><div class="hero-emblem">✧</div></section>
+<section class="hero">
+ <div class="hero-greeting"><span>صباح الخير، إبراهيم علاء شوالي</span><small id="dashboard-date">مركز شوالي للبصريات</small></div>
+ <div class="hero-title"><span class="hero-eye">◎</span><h1>مركز شوالي للبصريات</h1><span class="hero-mascot">🤖</span><button class="hero-bell" type="button" aria-label="التنبيهات">♧</button></div>
+ <div class="hero-date">SHAWALI OPTICAL · MANAGEMENT SUITE</div>
+</section>
 <section class="home-summary">
- <article class="summary-card"><div><b id="summary-customers">0</b><span>كل المرضى</span></div><span class="summary-symbol">♙</span></article>
- <article class="summary-card overdue"><div><b id="summary-overdue">0</b><span>متأخرون</span></div><span class="summary-symbol">◷</span></article>
-</section><div hidden><b id="summary-sales">0</b><b id="summary-stock">0</b><b id="summary-exams">0</b></div>
+ <article class="summary-card summary-review" data-module="exams"><span class="summary-chevron">‹</span><div><b id="summary-review-count">0</b><span>مراجعة قريبة</span></div></article>
+ <article class="summary-card summary-exams" data-module="exams"><span class="summary-chevron">‹</span><div><b id="summary-exams">0</b><span>فحوصات اليوم</span></div><span class="summary-watermark">◎</span></article>
+ <article class="summary-card summary-all" data-module="customers"><span class="summary-chevron">‹</span><div><b id="summary-customers">0</b><span>كل المرضى</span></div></article>
+ <article class="summary-card summary-overdue overdue" data-module="exams"><span class="summary-chevron">‹</span><div><b id="summary-overdue">0</b><span>متأخرون</span></div></article>
+</section><div hidden><b id="summary-sales">0</b><b id="summary-stock">0</b></div>
 <section class="section-heading"><div><span class="gold-line"></span><h2>العمليات السريعة</h2></div><button class="customize-button" id="customize-dashboard" type="button">☷ تخصيص</button></section>
 <section class="grid dashboard-grid">
 <button class="tile" data-module="customers"><span class="tile-icon purple">♙+</span><h2>مريض جديد / فحص</h2><p>أضف مريضاً وابدأ فحصه</p><span class="tile-arrow">←</span></button>
