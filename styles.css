@@ -440,3 +440,73 @@ footer{color:#958d7e;padding:30px}
  .patient-exam-card{padding:13px!important;border-radius:19px!important}
  .patient-exam-actions button{width:34px;height:34px}
 }
+
+
+/* Dashboard recreation based on the supplied Refrapro home-screen reference */
+body:has(#app-screen:not([hidden])) .app-header{display:none}
+body:has(#app-screen:not([hidden])) main{max-width:760px;margin:0 auto;padding:0 26px}
+body:has(#app-screen:not([hidden])){background:#f1f6f8}
+.hero{min-height:238px;margin:0 -26px 0;padding:34px 34px 58px;border:0;border-radius:0 0 54px 54px;background:radial-gradient(circle at 100% 65%,#1c5061 0,transparent 38%),linear-gradient(125deg,#102d42,#071e31);color:#fff;box-shadow:none;overflow:hidden}
+.hero:after{inset:0 0 0 45%;opacity:.16;mask-image:none;background:radial-gradient(circle at 55% 55%,transparent 0 26%,#2c6c7c 27% 27.5%,transparent 28% 45%,#2c6c7c 45.5% 46%,transparent 47%)}
+.hero-greeting{display:flex;justify-content:flex-end;gap:10px;align-items:center;color:#c4d4de;font-size:13px}
+.hero-greeting small{display:none}
+.hero-title{display:flex;align-items:center;justify-content:flex-start;gap:14px;margin-top:18px}
+.hero-title h1{font-size:clamp(23px,4vw,34px);font-weight:800;margin:0;white-space:nowrap}
+.hero-eye{font-size:34px;color:#42b7cf;line-height:1}
+.hero-mascot{font-size:54px;line-height:1;filter:drop-shadow(0 5px 7px #0005)}
+.hero-bell{margin-inline-start:auto;width:56px;height:56px;flex:0 0 56px;border:0;border-radius:50%;background:#29475b;color:#eaf4f8;font-size:25px}
+.hero-date{text-align:right;color:#a6bac7;font-size:11px;margin-top:8px;padding-right:48px}
+.home-summary{position:relative;margin:-38px 0 34px;z-index:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.summary-card{position:relative;min-height:118px;padding:18px 20px;border:1px solid #e3e9ed;border-radius:25px;box-shadow:0 3px 9px #1c35440b;display:flex;align-items:flex-start;justify-content:space-between;overflow:hidden;cursor:pointer}
+.summary-card div{display:grid;gap:1px;align-self:flex-end}
+.summary-card b{font-size:34px;line-height:1.1;color:#142c3d}
+.summary-card span:not(.summary-chevron):not(.summary-watermark){font-size:13px;font-weight:800;color:#607080}
+.summary-chevron{position:absolute;top:12px;left:15px;font-size:25px;color:#a5afb5}
+.summary-review{background:#fff3dc;border-color:#f2e6d0}.summary-review b,.summary-review span:not(.summary-chevron){color:#9b6d14!important}
+.summary-exams{background:linear-gradient(130deg,#0b899f,#087b91);border-color:#07869a}.summary-exams b,.summary-exams span:not(.summary-chevron){color:#fff!important}
+.summary-exams .summary-watermark{position:absolute;left:14px;bottom:6px;font-size:55px;color:#ffffff22}
+.summary-all{background:#fff}.summary-all b{color:#172f42}
+.summary-overdue{background:#fff0eb;border-color:#f6e5df}.summary-overdue b,.summary-overdue span:not(.summary-chevron){color:#b64c39!important}
+.section-heading{margin:0 2px 18px;flex-direction:row-reverse}
+.section-heading>div{gap:9px}.section-heading h2{font-size:21px;color:#102b3e}
+.customize-button{border:1px solid #e2e7e9;background:#fff;border-radius:28px;color:#087d91;padding:9px 17px}
+.grid.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{min-height:208px;padding:20px 18px;border-radius:25px;background:#fff;border:1px solid #e0e7ea;box-shadow:0 3px 9px #19384a0c;text-align:right}
+.tile:hover{transform:translateY(-2px);border-color:#c4d9df;box-shadow:0 8px 20px #19384a12}
+.tile-icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:30px;margin:0 0 18px auto;box-shadow:0 5px 12px #162e401c}
+.tile-icon.purple,.tile-icon.violet{background:linear-gradient(145deg,#aa8aff,#6246d1)!important}
+.tile-icon.orange{background:linear-gradient(145deg,#ffc56e,#e67d18)!important}
+.tile-icon.coral{background:linear-gradient(145deg,#ff91ae,#d52d68)!important}
+.tile-icon.mint{background:linear-gradient(145deg,#68d8b7,#139b7d)!important}
+.tile-icon.teal{background:linear-gradient(145deg,#43bfd0,#087c92)!important}
+.tile-icon.blue{background:linear-gradient(145deg,#6eaff0,#2767a4)!important}
+.tile h2{font-size:18px;margin:0 0 4px;color:#132e40}
+.tile p{font-size:12px;line-height:1.6;color:#84919b}
+.tile-arrow{font-size:23px;bottom:13px;left:14px;color:#70808b}
+.floating-add{position:fixed;z-index:9;bottom:100px;right:max(28px,calc((100vw - 700px)/2));width:64px;height:64px;border-radius:50%;background:#078ba1;color:#fff;border:4px solid #f1f6f8;box-shadow:0 5px 14px #173c4b25;font-size:35px}
+.bottom-nav{bottom:14px;width:min(calc(100% - 48px),700px);border-radius:28px;padding:8px;background:#ffffffed}
+.bottom-nav button{min-width:0;flex:1;padding:8px 12px;font-size:22px}
+.bottom-nav button.active{background:#e1f0f2;color:#087d91}
+@media(max-width:680px){
+ body:has(#app-screen:not([hidden])) main{padding:0 26px;margin:0 auto}
+ .hero{min-height:238px;margin:0 -26px;padding:34px 30px 58px;border-radius:0 0 54px 54px}
+ .hero-title{gap:10px;margin-top:17px}.hero-title h1{font-size:clamp(21px,5.4vw,30px)}
+ .hero-mascot{font-size:50px}.hero-bell{width:54px;height:54px;flex-basis:54px}
+ .home-summary{gap:11px;margin-top:-38px;margin-bottom:32px}
+ .summary-card{min-height:118px;padding:17px 18px;border-radius:25px}
+ .summary-card b{font-size:33px}.summary-card span:not(.summary-chevron):not(.summary-watermark){font-size:12px}
+ .grid.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .tile{min-height:208px;padding:20px 17px;border-radius:25px}
+ .tile-icon{width:62px;height:62px;font-size:29px;margin-bottom:17px}
+ .tile h2{font-size:17px}.tile p{font-size:11px}
+ .floating-add{right:22px;bottom:100px}
+ .bottom-nav{width:calc(100% - 48px);bottom:14px}
+}
+@media(max-width:390px){
+ .hero{padding-inline:22px}.hero-title h1{font-size:20px}.hero-mascot{font-size:43px}
+ body:has(#app-screen:not([hidden])) main{padding-inline:18px}
+ .grid.dashboard-grid{gap:10px}
+ .tile{min-height:184px;padding:16px 13px;border-radius:21px}
+ .tile-icon{width:54px;height:54px;font-size:25px}
+ .tile h2{font-size:15px}.tile p{font-size:10px}
+}
