@@ -409,3 +409,34 @@ footer{color:#958d7e;padding:30px}
  .tile p{font-size:9px;line-height:1.35}
  .tile-arrow{font-size:13px;left:8px;bottom:6px}
 }
+
+
+/* Patient directory rows are fully selectable */
+.patient-click-row{cursor:pointer;transition:background .16s,box-shadow .16s}
+.patient-click-row:hover{background:#f5f0e5;box-shadow:inset -3px 0 #b89450}
+.patient-click-row:focus-visible{outline:2px solid #b89450;outline-offset:-2px}
+.patient-click-row td{padding-top:16px;padding-bottom:16px}
+.patient-click-row td:first-child{font-weight:800;color:#20384a}
+.patient-click-row td:last-child button{position:relative;z-index:1}
+.patient-back{border:1px solid #e8dfcd;background:#fffefa;color:#806633;border-radius:30px;padding:9px 16px;font-weight:700;margin:0 0 16px}
+.patient-hero{background:radial-gradient(circle at 95% 100%,#244d5b 0,transparent 37%),linear-gradient(125deg,#142c3d,#203f50)!important;border:1px solid #28495a;box-shadow:0 14px 32px #142c3d20}
+.patient-reminder{background:#fffefa!important;border-color:#e8e0d1!important;box-shadow:0 6px 20px #40351f0b}
+.patient-feature{background:linear-gradient(110deg,#f4f8f7,#fffefa)!important;border-color:#d8e4e2!important}
+.patient-feature .feature-symbol{background:linear-gradient(145deg,#d9c38e,#a48649)!important}
+.patient-exam-card{border-color:#e8e0d1!important;border-radius:24px!important;box-shadow:0 8px 24px #40351f0b!important;padding:20px!important}
+.patient-rx{background:#f0f2f3!important}
+.patient-exam-actions button{background:#f0ede6!important;color:#806b45!important}
+.patient-exam-foot button{border-color:#d8d0c1!important;color:#81673a!important}
+.patient-section-title{color:#1d3445!important}
+@media(max-width:680px){
+ .patient-hero{padding:20px 16px!important;border-radius:23px!important}
+ .patient-avatar-large{width:66px;height:66px;flex-basis:66px;border-radius:20px;font-size:23px}
+ .patient-hero-copy h2{font-size:20px!important}
+ .patient-contact-actions{gap:7px;margin-top:18px}
+ .patient-contact-actions a,.patient-contact-actions button{padding:11px 13px;font-size:12px}
+ .patient-feature{padding:12px!important;border-radius:17px!important}
+ .patient-feature .feature-symbol{width:44px;height:44px;flex-basis:44px;border-radius:14px;font-size:22px}
+ .patient-feature b{font-size:14px}.patient-feature small{font-size:10px}
+ .patient-exam-card{padding:13px!important;border-radius:19px!important}
+ .patient-exam-actions button{width:34px;height:34px}
+}
