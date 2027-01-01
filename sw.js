@@ -1,9 +1,9 @@
-const CACHE="shawali-optical-shell-v43";
+const CACHE="shawali-optical-shell-v44";
 const ASSETS=[
  "./",
  "./index.html?v=exam-ltr-values-20270101",
  "./styles.css?v=exam-ltr-values-20270101",
- "./app.js?v=rx-ltr-display-20270103",
+ "./app.js?v=rx-order-sph-20270104",
  "./manifest.webmanifest",
  "./icons/quick-actions.webp",
  "./icons/shawali-premium-3d.svg?v=exam-ltr-values-20270101",
