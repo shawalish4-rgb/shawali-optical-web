@@ -372,3 +372,22 @@ footer{color:#958d7e;padding:30px}
  .login-card{padding:24px 19px}
 }
 @media(max-width:370px){.grid{grid-template-columns:1fr}.tile{min-height:140px}}
+
+
+/* Compact dashboard tiles — requested sizing refinement */
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{min-height:148px;padding:15px 16px;border-radius:18px}
+.tile-icon{width:44px;height:44px;border-radius:14px;font-size:21px}
+.tile h2{font-size:14px;margin:10px 0 3px}
+.tile p{font-size:11px;line-height:1.55}
+.tile-arrow{font-size:18px;left:14px;bottom:10px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .tile{min-height:132px;padding:12px 13px;border-radius:16px}
+ .tile-icon{width:39px;height:39px;border-radius:12px;font-size:19px}
+ .tile h2{font-size:13px;margin-top:8px}
+ .tile p{font-size:10px;line-height:1.45}
+ .tile-arrow{font-size:16px;left:11px;bottom:8px}
+}
+@media(max-width:370px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:126px}}
