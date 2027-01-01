@@ -1405,3 +1405,45 @@ input:focus,select:focus,textarea:focus{outline-color:#111!important;border-colo
 .patient-directory-date,.patient-directory-glasses{background:#eee!important;color:#111!important}
 .patient-directory-avatar,.patient-directory-avatar.tone-1,.patient-directory-avatar.tone-2,.patient-directory-avatar.tone-3,.patient-directory-avatar.tone-4{background:#e8e8e8!important;color:#111!important}
 .notice{background:#eee!important;color:#222!important}
+
+
+/* SHAWALI PREMIUM IVORY + GOLD THEME */
+:root{color:#25221c;background:#faf8f2;--teal:#b18a3b;--teal-dark:#80601f;--gold:#b18a3b;--line:#e9e1d0;--card:#fff;--muted:#817968}
+body{background:#faf8f2!important;color:#25221c!important}
+.app-header{background:#fff!important;border-color:#e9e1d0!important}
+.brand-mark{background:linear-gradient(145deg,#d8bd7a,#98732c)!important;color:#fff!important;box-shadow:0 5px 14px #98732c25!important}
+.brand{color:#80601f!important}
+.text-button{background:#f5efdf!important;color:#80601f!important}
+.hero{background:linear-gradient(125deg,#fffdf8 0%,#f1ead9 100%)!important;color:#282318!important;border-bottom:1px solid #e5d7b7!important}
+.hero:after{border-color:#d7c18e!important}
+.hero-title h1{color:#282318!important}
+.hero-eye{color:#a78337!important}
+.hero-bell{background:#e9dfc6!important;color:#80601f!important}
+.hero-branch-wrap{border-right-color:#b18a3b!important;background:#ffffffb8!important}
+.hero-branch-wrap span,.hero-greeting,.hero-greeting small,.hero-date{color:#786b50!important}
+.hero-branch-wrap strong{color:#302817!important}
+.gold-line,.patient-section-title:before{background:#b18a3b!important}
+.summary-card,.tile,#module-panel,.login-card,.patient-exam-card,.patient-papers,.patient-purchases article{background:#fff!important;border-color:#e9e1d0!important;color:#25221c!important}
+.summary-card b,.stats b{color:#80601f!important}
+.summary-exams{background:linear-gradient(135deg,#c9aa62,#98732c)!important;color:#fff!important}
+.summary-exams span,.summary-exams b{color:#fff!important}
+.summary-review{background:#f7f1e4!important;color:#80601f!important}
+.summary-review b{color:#80601f!important}
+.summary-overdue{background:#f6eee9!important}
+.tile-icon,.purple,.violet,.orange,.teal,.mint,.blue,.coral{background:linear-gradient(145deg,#d7c18e,#a78337)!important;color:#fff!important}
+.primary,.patient-quick-actions button:first-child{background:#a78337!important;color:#fff!important}
+.secondary{background:#f5efdf!important;color:#80601f!important}
+.bottom-nav{background:#fff!important;border-color:#e9e1d0!important}
+.bottom-nav button,.bottom-nav button.active{color:#75694f!important}
+.bottom-nav button.active{background:#f5efdf!important;color:#80601f!important}
+input,select,textarea{background:#fff!important;color:#25221c!important;border-color:#ded5c2!important}
+input:focus,select:focus,textarea:focus{outline-color:#c9aa62!important;border-color:#b18a3b!important}
+.patient-feature{background:linear-gradient(105deg,#fbf7ec,#fff)!important;border-color:#e5d7b7!important;color:#25221c!important}
+.patient-feature .feature-symbol,.patient-feature .feature-symbol.green,.patient-feature .feature-symbol.blue,.patient-feature .feature-symbol.teal{background:#b18a3b!important;color:#fff!important}
+.patient-rx-reference .rx-eye.od,.patient-rx-reference .rx-eye.os{background:#f5efdf!important;color:#80601f!important}
+.patient-exam-tools button{color:#80601f!important;border-color:#d9c89f!important}
+.patient-search-shell{border-color:#e9e1d0!important}
+.patient-search-icon,.patient-mic{color:#a78337!important}
+.patient-directory-date,.patient-directory-glasses{background:#f5efdf!important;color:#80601f!important}
+.patient-directory-avatar,.patient-directory-avatar.tone-1,.patient-directory-avatar.tone-2,.patient-directory-avatar.tone-3,.patient-directory-avatar.tone-4{background:#f1ead9!important;color:#80601f!important}
+.notice{background:#f7f1e4!important;color:#51452e!important}
