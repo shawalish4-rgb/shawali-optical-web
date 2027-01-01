@@ -1277,3 +1277,44 @@ th{background:#edf0f6!important;color:var(--navy)!important}
  .patient-directory-date b{font-size:12px}
  .patient-directory-glasses{width:52px;height:52px;flex-basis:52px;font-size:24px}
 }
+
+
+/* Dashboard header: reference-inspired, with a prominent logged-in branch */
+.hero{
+ min-height:225px;display:flex;flex-direction:column;align-items:stretch;
+ justify-content:center;gap:9px;padding:27px 30px 34px!important;
+ border-radius:0 0 34px 34px!important;
+ background:
+  radial-gradient(circle at 92% 70%,rgba(12,103,126,.28),transparent 34%),
+  linear-gradient(118deg,#0d3048 0%,#0b263b 64%,#092337 100%)!important;
+ position:relative;overflow:hidden;
+}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(55,151,173,.15);border-radius:50%;right:-70px;bottom:-150px;pointer-events:none}
+.hero-greeting{order:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;color:#d2e1e9}
+.hero-greeting span{font-size:15px}
+.hero-greeting small{font-size:13px;color:#a9c0cf}
+.hero-title{order:1;display:flex;align-items:center;justify-content:flex-start;gap:13px;direction:rtl}
+.hero-title h1{font-size:clamp(23px,5vw,34px);font-weight:900;letter-spacing:-.5px;margin:0;color:#f7fbff;flex:1}
+.hero-eye{color:#4db3c4;font-size:37px}
+.hero-mascot{font-size:43px;line-height:1}
+.hero-bell{order:0;margin-left:auto;border:0;border-radius:50%;width:58px;height:58px;background:#25465c;color:#e8f5fa;font-size:26px}
+.hero-branch-wrap{
+ order:2;display:flex;flex-direction:column;align-items:flex-end;gap:3px;
+ margin:4px 0 0;padding:12px 17px;border-right:4px solid #e9b74d;
+ background:rgba(255,255,255,.055);border-radius:13px 0 0 13px;
+ text-align:right;position:relative;z-index:1
+}
+.hero-branch-wrap span{font-size:12px;color:#a9c4d2;font-weight:700}
+.hero-branch-wrap strong{font-size:clamp(25px,6vw,38px);line-height:1.25;color:#fff;font-weight:900}
+.hero-date{order:3;text-align:right;color:#8faebd;font-size:10px;letter-spacing:1px;margin-top:1px}
+@media(max-width:560px){
+ .hero{min-height:235px;padding:24px 20px 30px!important;gap:8px}
+ .hero-greeting span{font-size:13px}
+ .hero-title{gap:8px}
+ .hero-title h1{font-size:24px}
+ .hero-eye{font-size:29px}
+ .hero-mascot{font-size:35px}
+ .hero-bell{width:48px;height:48px;font-size:22px}
+ .hero-branch-wrap{padding:10px 13px;margin-top:5px}
+ .hero-branch-wrap strong{font-size:30px}
+}
