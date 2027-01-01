@@ -621,3 +621,24 @@ body:has(#app-screen:not([hidden])) main{max-width:1280px;padding:0 48px;margin:
  .home-summary{gap:10px}
  .home-summary .summary-card{height:auto;min-height:0}
 }
+
+
+/* Approved glossy 3D icons from the 4x4 sprite sheet */
+.tile-icon.icon-sprite{background-image:url('./icons/quick-actions.webp')!important;background-size:400% 400%!important;background-repeat:no-repeat!important;background-color:transparent!important;border-radius:15px!important;box-shadow:none!important;width:58px;height:58px}
+.tile-icon.icon-sprite-0{background-position:0% 0%!important}
+.tile-icon.icon-sprite-1{background-position:33.333333333333336% 0%!important}
+.tile-icon.icon-sprite-2{background-position:66.66666666666667% 0%!important}
+.tile-icon.icon-sprite-3{background-position:100% 0%!important}
+.tile-icon.icon-sprite-4{background-position:0% 33.333333333333336%!important}
+.tile-icon.icon-sprite-5{background-position:33.333333333333336% 33.333333333333336%!important}
+.tile-icon.icon-sprite-6{background-position:66.66666666666667% 33.333333333333336%!important}
+.tile-icon.icon-sprite-7{background-position:100% 33.333333333333336%!important}
+.tile-icon.icon-sprite-8{background-position:0% 66.66666666666667%!important}
+.tile-icon.icon-sprite-9{background-position:33.333333333333336% 66.66666666666667%!important}
+.tile-icon.icon-sprite-10{background-position:66.66666666666667% 66.66666666666667%!important}
+.tile-icon.icon-sprite-11{background-position:100% 66.66666666666667%!important}
+.tile-icon.icon-sprite-12{background-position:0% 100%!important}
+.tile-icon.icon-sprite-13{background-position:33.333333333333336% 100%!important}
+.tile-icon.icon-sprite-14{background-position:66.66666666666667% 100%!important}
+.tile-icon.icon-sprite-15{background-position:100% 100%!important}
+@media(max-width:680px){.tile-icon.icon-sprite{width:50px;height:50px}}
