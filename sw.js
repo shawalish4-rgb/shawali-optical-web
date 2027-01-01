@@ -1,12 +1,12 @@
-const CACHE="shawali-optical-shell-v46";
+const CACHE="shawali-optical-shell-v47";
 const ASSETS=[
  "./",
- "./index.html?v=patient-reference-20270106",
- "./styles.css?v=patient-reference-20270106",
- "./app.js?v=patient-reference-20270106",
+ "./index.html?v=patient-colors-reference-20270107",
+ "./styles.css?v=patient-colors-reference-20270107",
+ "./app.js?v=patient-colors-reference-20270107",
  "./manifest.webmanifest",
  "./icons/quick-actions.webp",
- "./icons/shawali-premium-3d.svg?v=patient-reference-20270106",
+ "./icons/shawali-premium-3d.svg?v=patient-colors-reference-20270107",
  "./login-background.svg?v=4"
 ];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
