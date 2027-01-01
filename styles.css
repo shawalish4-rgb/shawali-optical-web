@@ -583,3 +583,10 @@ body:has(#app-screen:not([hidden])) main{max-width:1280px;padding:0 48px;margin:
  .summary-chevron{top:12px;left:14px;font-size:27px}
  .summary-exams .summary-watermark{font-size:66px;left:7px;bottom:4px}
 }
+
+
+/* Slightly reduce the height of the four dashboard summary cards */
+.home-summary .summary-card{min-height:198px;padding-top:23px;padding-bottom:23px}
+@media(max-width:680px){
+ .home-summary .summary-card{min-height:120px;padding-top:14px;padding-bottom:14px}
+}
