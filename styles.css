@@ -599,3 +599,25 @@ body:has(#app-screen:not([hidden])) main{max-width:1280px;padding:0 48px;margin:
  .home-summary .summary-card b{font-size:34px}
  .home-summary .summary-chevron{top:9px;font-size:24px}
 }
+
+
+/* Match the reference card width/height ratio (about 2.73:1) at every screen size */
+.home-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.8vw,24px)}
+.home-summary .summary-card{
+ width:100%;
+ aspect-ratio:2.73 / 1;
+ height:auto;
+ min-height:0;
+ box-sizing:border-box;
+ padding:clamp(10px,2.2vw,30px) clamp(12px,2.8vw,38px);
+ border-radius:clamp(24px,4vw,52px);
+}
+.home-summary .summary-card div{align-self:center}
+.home-summary .summary-card b{font-size:clamp(30px,5.3vw,70px)}
+.home-summary .summary-card span:not(.summary-chevron):not(.summary-watermark){font-size:clamp(14px,2.3vw,30px)}
+.home-summary .summary-chevron{top:11%;left:5%;font-size:clamp(24px,3vw,40px)}
+.home-summary .summary-exams .summary-watermark{font-size:clamp(58px,8.5vw,112px)}
+@media(max-width:680px){
+ .home-summary{gap:10px}
+ .home-summary .summary-card{height:auto;min-height:0}
+}
