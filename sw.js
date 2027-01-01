@@ -1,4 +1,4 @@
-const CACHE="shawali-optical-shell-v53";
+const CACHE="shawali-optical-shell-v54";
 const ASSETS=[
  "./",
  "./index.html?v=patient-directory-screen-20270110",
