@@ -1368,3 +1368,40 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#078
 .patient-directory-date{background:#e5f3e9!important;color:#087b49!important}
 .patient-directory-glasses{background:#e0f2e6!important;color:#16864f!important}
 @media(max-width:560px){.hero{border-radius:0 0 30px 30px!important}}
+
+
+/* Monochrome black and white theme — remove all green accents */
+:root{color:#111;background:#f5f5f5;--teal:#111;--teal-dark:#000;--gold:#111;--line:#dedede;--card:#fff;--muted:#777}
+body{background:#f5f5f5!important;color:#111!important}
+.app-header{background:#fff!important;border-color:#ddd!important}
+.brand-mark{background:#111!important;color:#fff!important;box-shadow:none!important}
+.brand,.text-button{color:#111!important}
+.text-button{background:#eee!important}
+.hero{background:linear-gradient(125deg,#050505,#242424)!important;color:#fff!important}
+.hero:after{border-color:#555!important}
+.hero-eye{color:#fff!important}
+.hero-bell{background:#333!important;color:#fff!important}
+.hero-branch-wrap{border-right-color:#fff!important;background:#ffffff12!important}
+.hero-branch-wrap span,.hero-greeting,.hero-greeting small,.hero-date{color:#ddd!important}
+.hero-branch-wrap strong{color:#fff!important}
+.gold-line,.patient-section-title:before{background:#111!important}
+.summary-card,.tile,#module-panel,.login-card,.patient-exam-card,.patient-papers,.patient-purchases article{background:#fff!important;border-color:#ddd!important;color:#111!important}
+.summary-card b,.stats b{color:#111!important}
+.summary-exams,.summary-review,.summary-overdue{background:#eee!important;color:#111!important}
+.summary-exams span,.summary-exams b,.summary-review b{color:#111!important}
+.tile-icon,.purple,.violet,.orange,.teal,.mint,.blue,.coral{background:#222!important;color:#fff!important}
+.primary,.patient-quick-actions button:first-child{background:#111!important;color:#fff!important}
+.secondary{background:#eee!important;color:#111!important}
+.bottom-nav{background:#fff!important;border-color:#ddd!important}
+.bottom-nav button,.bottom-nav button.active{background:transparent!important;color:#111!important}
+.bottom-nav button.active{background:#eee!important}
+input,select,textarea{background:#fff!important;color:#111!important;border-color:#ccc!important}
+input:focus,select:focus,textarea:focus{outline-color:#111!important;border-color:#111!important}
+.patient-feature{background:#f4f4f4!important;border-color:#ccc!important;color:#111!important}
+.patient-feature .feature-symbol,.patient-feature .feature-symbol.green,.patient-feature .feature-symbol.blue,.patient-feature .feature-symbol.teal{background:#222!important;color:#fff!important}
+.patient-rx-reference .rx-eye.od,.patient-rx-reference .rx-eye.os{background:#e5e5e5!important;color:#111!important}
+.patient-exam-tools button{color:#111!important;border-color:#bbb!important}
+.patient-search-icon,.patient-mic{color:#111!important}
+.patient-directory-date,.patient-directory-glasses{background:#eee!important;color:#111!important}
+.patient-directory-avatar,.patient-directory-avatar.tone-1,.patient-directory-avatar.tone-2,.patient-directory-avatar.tone-3,.patient-directory-avatar.tone-4{background:#e8e8e8!important;color:#111!important}
+.notice{background:#eee!important;color:#222!important}
