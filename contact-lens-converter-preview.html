@@ -56,6 +56,6 @@ function calculate(){
 $('calculate').addEventListener('click',calculate);
 ['odSph','odCyl','odAxis','osSph','osCyl','osAxis','vertex','rounding'].forEach(id=>$(id).addEventListener('change',calculate));
 calculate();
-$('reset').addEventListener('click',()=>{['od','os'].forEach(p=>{ $(p+'Sph').value='0.00';$(p+'Cyl').value='0.00';$(p+'Axis').value='0';['Sph','Cyl','Axis'].forEach(k=>$(p+'Out'+k).textContent='—')});$('summary').classList.add('hidden');$('status').textContent='تم مسح المقاسات.';calculate()});
+$('reset').addEventListener('click',()=>{['od','os'].forEach(p=>{ $(p+'Sph').value='0.00';$(p+'Cyl').value='0.00';$(p+'Axis').value='0'});calculate();$('status').textContent='تم مسح المقاسات وإعادة النتائج إلى الصفر.'});
 lucide.createIcons();
 </script></body></html>
