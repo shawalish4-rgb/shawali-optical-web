@@ -8,42 +8,52 @@ service cloud.firestore {
     function activeUser() { return signedIn() && profile().active == true; }
     function admin() { return activeUser() && profile().role == "admin"; }
     function branchUser() { return activeUser() && profile().role == "employee"; }
-    function protectedCollection(collection) {
+
+    // Explicit allowlist: unknown collections are denied by default.
+    function allowedCollection(collection) {
+      return collection in [
+        "customers", "exams", "sales", "payments",
+        "stock", "contactLenses", "purchases", "movements",
+        "finance", "staff", "branches", "payroll"
+      ];
+    }
+    function adminOnlyCollection(collection) {
       return collection in ["staff", "branches", "payroll"];
     }
 
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || admin());
-      // Only an existing administrator can manage user profiles and permissions.
+      // Only an existing active administrator can manage user profiles.
       allow create, update, delete: if admin();
     }
 
     match /attendance/{docId} {
-      allow read: if admin() || (branchUser() && resource.data.branch == profile().branch &&
-                                 resource.data.uid == request.auth.uid);
+      allow read: if admin() || (branchUser() &&
+        resource.data.branch == profile().branch &&
+        resource.data.uid == request.auth.uid);
       allow create: if admin() || (branchUser() &&
-                                   request.resource.data.branch == profile().branch &&
-                                   request.resource.data.uid == request.auth.uid);
+        request.resource.data.branch == profile().branch &&
+        request.resource.data.uid == request.auth.uid);
       allow update: if admin() || (branchUser() &&
-                                   resource.data.branch == profile().branch &&
-                                   resource.data.uid == request.auth.uid &&
-                                   request.resource.data.branch == profile().branch &&
-                                   request.resource.data.uid == request.auth.uid);
+        resource.data.branch == profile().branch &&
+        resource.data.uid == request.auth.uid &&
+        request.resource.data.branch == profile().branch &&
+        request.resource.data.uid == request.auth.uid);
       allow delete: if admin();
     }
 
     match /{collection}/{docId} {
-      allow read: if collection != "users" && collection != "attendance" && activeUser() &&
-        (admin() || (!protectedCollection(collection) &&
-                     resource.data.branch == profile().branch));
-      allow create: if collection != "users" && collection != "attendance" && activeUser() &&
-        (admin() || (!protectedCollection(collection) &&
-                     request.resource.data.branch == profile().branch));
-      allow update: if collection != "users" && collection != "attendance" && activeUser() &&
-        (admin() || (!protectedCollection(collection) &&
-                     resource.data.branch == profile().branch &&
-                     request.resource.data.branch == profile().branch));
-      allow delete: if collection != "users" && collection != "attendance" && admin();
+      allow read: if allowedCollection(collection) && activeUser() &&
+        (admin() || (branchUser() && !adminOnlyCollection(collection) &&
+          resource.data.branch == profile().branch));
+      allow create: if allowedCollection(collection) && activeUser() &&
+        (admin() || (branchUser() && !adminOnlyCollection(collection) &&
+          request.resource.data.branch == profile().branch));
+      allow update: if allowedCollection(collection) && activeUser() &&
+        (admin() || (branchUser() && !adminOnlyCollection(collection) &&
+          resource.data.branch == profile().branch &&
+          request.resource.data.branch == profile().branch));
+      allow delete: if allowedCollection(collection) && admin();
     }
   }
 }
