@@ -30,12 +30,12 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Tajawal','sans-serif']},color
 <a class="nav" href="./index.html#module=stock" style="text-decoration:none"><i data-lucide="package" class="w-5 h-5"></i>المخزون والمنتجات</a>\n<a class="nav" href="./index.html#module=purchases" style="text-decoration:none"><i data-lucide="truck" class="w-5 h-5"></i>المشتريات والتوريد</a>\n<a class="nav" href="./index.html#module=staff" style="text-decoration:none"><i data-lucide="contact" class="w-5 h-5"></i>إدارة الموردين</a>
 <a class="nav" href="./index.html#module=conversion" style="text-decoration:none"><i data-lucide="contact-round" class="w-5 h-5"></i>تحويل مقاس العدسات اللاصقة</a>
 </div><div class="my-5 border-t border-gray-100"></div><p class="text-xs font-bold text-gray-400 px-3 mb-3">الإدارة والتشغيل</p><div class="space-y-1">
-<a class="nav" href="./index.html#module=staff" style="text-decoration:none"><i data-lucide="user-round-cog" class="w-5 h-5"></i>شؤون الموظفين</a>
-<a class="nav" href="./index.html#module=branches" style="text-decoration:none"><i data-lucide="building-2" class="w-5 h-5"></i>إدارة الفروع</a>
-<a class="nav" href="./index.html#module=finance" style="text-decoration:none"><i data-lucide="wallet" class="w-5 h-5"></i>الحسابات والصندوق</a>
-<a class="nav" href="./index.html#module=reports" style="text-decoration:none"><i data-lucide="chart-no-axes-combined" class="w-5 h-5"></i>التقارير والإحصائيات</a>
-</div><div class="my-5 border-t border-gray-100"></div><a class="nav" href="./index.html#module=settings" style="text-decoration:none"><i data-lucide="settings" class="w-5 h-5"></i>الإعدادات والصلاحيات</a></nav>
-<div class="p-4 border-t border-gray-100"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-medical-100 flex items-center justify-center"><i data-lucide="user-round" class="w-5 h-5 text-medical-700"></i></div><div class="flex-1"><p class="text-sm font-bold text-medical-900">المدير العام</p><p id="account-role" class="text-xs text-gray-400">جارٍ التحقق من الحساب…</p></div><i data-lucide="shield-check" class="w-5 h-5 text-gold-500"></i></div></div>
+<a class="nav" data-admin-only href="./index.html#module=staff" style="text-decoration:none"><i data-lucide="user-round-cog" class="w-5 h-5"></i>شؤون الموظفين</a>
+<a class="nav" data-admin-only href="./index.html#module=branches" style="text-decoration:none"><i data-lucide="building-2" class="w-5 h-5"></i>إدارة الفروع</a>
+<a class="nav" data-admin-only href="./index.html#module=finance" style="text-decoration:none"><i data-lucide="wallet" class="w-5 h-5"></i>الحسابات والصندوق</a>
+<a class="nav" data-admin-only href="./index.html#module=reports" style="text-decoration:none"><i data-lucide="chart-no-axes-combined" class="w-5 h-5"></i>التقارير والإحصائيات</a>
+</div><div class="my-5 border-t border-gray-100"></div><a class="nav" data-admin-only href="./index.html#module=settings" style="text-decoration:none"><i data-lucide="settings" class="w-5 h-5"></i>الإعدادات والصلاحيات</a></nav>
+<div class="p-4 border-t border-gray-100"><button id="dashboard-logout" class="nav w-full" type="button"><i data-lucide="log-out" class="w-5 h-5"></i>تسجيل الخروج</button><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-medical-100 flex items-center justify-center"><i data-lucide="user-round" class="w-5 h-5 text-medical-700"></i></div><div class="flex-1"><p class="text-sm font-bold text-medical-900">المدير العام</p><p id="account-role" class="text-xs text-gray-400">جارٍ التحقق من الحساب…</p></div><i data-lucide="shield-check" class="w-5 h-5 text-gold-500"></i></div></div>
 </aside>
 <main class="main min-h-screen">
 <header class="bg-white border-b border-gray-100 sticky top-0 z-30"><div class="px-5 lg:px-8 py-4 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><button id="menu" class="lg:hidden w-10 h-10 rounded-lg border border-gray-200 flex items-center justify-center" aria-label="فتح القائمة" aria-expanded="false"><i data-lucide="menu" class="w-5 h-5"></i></button><div><h2 class="text-lg font-extrabold text-medical-900">لوحة التحكم</h2><p class="text-xs text-gray-400 mt-1">نظرة عامة على أداء المركز</p></div></div><div class="flex items-center gap-3"><div class="hidden sm:flex items-center gap-2 border border-gray-200 rounded-lg px-3 py-2"><i data-lucide="map-pin" class="w-4 h-4 text-medical-600"></i><select id="branch" class="text-sm font-semibold bg-transparent outline-none text-medical-900"><option value="جميع الفروع">جميع الفروع</option><option value="جلال">فرع شارع جلال</option><option value="الأقصى">فرع الأقصى</option><option value="النص">فرع النص</option></select></div><button class="relative w-10 h-10 border border-gray-200 rounded-lg flex items-center justify-center" aria-label="الإشعارات"><i data-lucide="bell" class="w-5 h-5 text-gray-500"></i><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-red-500 border border-white"></span></button><div class="w-10 h-10 rounded-full bg-medical-900 flex items-center justify-center"><i data-lucide="user-round" class="w-5 h-5 text-white"></i></div></div></div></header>
@@ -63,7 +63,7 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Tajawal','sans-serif']},color
 </div></main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, getDocs, doc, getDoc, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
@@ -80,7 +80,7 @@ onAuthStateChanged(auth,async user=>{
  if(!user){location.replace("./index.html");return;}
  try{
   const profileSnap=await getDoc(doc(db,"users",user.uid));
-  if(!profileSnap.exists()||profileSnap.data().active!==true){await auth.signOut();location.replace("./index.html");return;}
+  if(!profileSnap.exists()||profileSnap.data().active!==true){await signOut(auth);location.replace("./index.html");return;}
   const profile=profileSnap.data(),admin=profile.role==="admin";
   $("account-role").textContent=admin?"مدير النظام":"موظف · "+(profile.branch||"");
   const branchSelect=$("branch");
