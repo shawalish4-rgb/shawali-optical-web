@@ -89,6 +89,14 @@ test("employee cannot read or write administrator-only collections", async () =>
   await assertFails(setDoc(doc(db, "branches/branch-2"), { branch: "جلال" }));
 });
 
+test("employee cannot create or read finance records", async () => {
+  const db = jalalDb();
+  await assertFails(setDoc(doc(db, "finance/expense-1"), {
+    branch: "جلال", kind: "مصروف", amount: 50
+  }));
+  await assertFails(getDoc(doc(db, "finance/finance-existing")));
+});
+
 test("only administrators can delete business records", async () => {
   const db = jalalDb();
   await assertFails(deleteDoc(doc(db, "customers/customer-jalal")));
