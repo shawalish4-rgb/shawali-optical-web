@@ -21,6 +21,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Bundle Firebase runtime locally
+        run: |
+          npm install --no-save firebase esbuild
+          npx esbuild app.js --bundle --format=esm --target=es2020 --outfile=app.bundle.js
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
