@@ -18,7 +18,7 @@ service cloud.firestore {
       ];
     }
     function adminOnlyCollection(collection) {
-      return collection in ["staff", "branches", "payroll"];
+      return collection in ["staff", "branches", "payroll", "finance"];
     }
 
     match /users/{uid} {
