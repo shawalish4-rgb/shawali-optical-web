@@ -154,7 +154,7 @@ main{max-width:1280px!important;margin:16px auto!important;padding:0 16px!import
   border-radius:0!important;
   background-color:transparent!important;
   background-size:400% 400%!important;
-  filter:sepia(1) saturate(5) hue-rotate(2deg) brightness(.88) contrast(1.12)!important;
+  filter:none!important;
   box-shadow:none!important;
 }
 #app-screen .dashboard-grid .tile h2{
