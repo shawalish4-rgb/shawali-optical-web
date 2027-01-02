@@ -67,3 +67,15 @@ img,svg,video,canvas{max-width:100%;height:auto}
 @media (min-width:1101px){
  #app-screen{grid-template-columns:230px minmax(0,1fr)!important}
 }
+
+
+/* Final state guard: mobile layout rules must never reveal the app before auth succeeds. */
+#app-screen[hidden]{
+  display:none!important;
+}
+#login-screen[hidden]{
+  display:none!important;
+}
+#bottom-nav[hidden]{
+  display:none!important;
+}
