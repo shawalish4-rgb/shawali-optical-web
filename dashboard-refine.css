@@ -284,3 +284,139 @@ main{max-width:1280px!important;margin:16px auto!important;padding:0 16px!import
   font-weight:750!important;
  }
 }
+
+
+/* Refrapro-inspired patient workspace: navy + soft aqua + teal */
+:root{
+ --ref-teal:#118b94;
+ --ref-teal-dark:#08737d;
+ --ref-aqua:#e5f4f4;
+ --ref-ink:#102b3b;
+ --ref-muted:#748a91;
+}
+body{background:#edf3f3!important;color:var(--ref-ink)!important}
+#module-panel{background:transparent!important;border:0!important;box-shadow:none!important}
+#module-title{color:var(--ref-ink)!important;font-weight:800!important;letter-spacing:-.3px!important}
+#module-list{color:var(--ref-ink)!important}
+.patient-back{
+ border:0!important;background:#fff!important;color:var(--ref-teal-dark)!important;
+ border-radius:24px!important;padding:10px 16px!important;font-weight:750!important;
+ box-shadow:0 2px 9px rgba(18,61,69,.06)!important;margin:4px 0 14px!important;
+}
+.patient-hero{
+ background:linear-gradient(135deg,#102b3c 0%,#0b3a4a 65%,#075e68 100%)!important;
+ border:0!important;border-radius:24px!important;padding:20px!important;
+ box-shadow:0 9px 22px rgba(8,48,60,.14)!important;
+}
+.patient-avatar-large{
+ width:66px!important;height:66px!important;flex-basis:66px!important;
+ border-radius:20px!important;background:linear-gradient(145deg,#f3f8f7,#d9eeee)!important;
+ color:#0b7e88!important;font-size:23px!important;
+}
+.patient-hero-copy h2{font-size:21px!important;font-weight:800!important}
+.patient-hero-copy p{font-size:11px!important;color:#c4d9dc!important}
+.patient-hero-copy small{font-size:12px!important;color:#e0eeee!important}
+.patient-edit-btn{background:#214858!important;border:1px solid rgba(255,255,255,.13)!important}
+.patient-contact-actions{margin-top:17px!important;gap:8px!important}
+.patient-contact-actions a,.patient-contact-actions button{
+ background:#1a4a58!important;border:1px solid rgba(255,255,255,.08)!important;
+ border-radius:13px!important;padding:10px 13px!important;font-size:12px!important;
+}
+.patient-contact-actions .whatsapp{background:#118d55!important}
+.patient-reminder{
+ background:#fff!important;border:1px solid #dce9e9!important;border-radius:17px!important;
+ box-shadow:0 3px 12px rgba(17,63,70,.045)!important;padding:12px!important;
+}
+.reminder-icon{background:#e4f4f4!important;color:var(--ref-teal)!important;border-radius:14px!important}
+.reminder-copy b{font-size:17px!important;color:var(--ref-ink)!important}
+.reminder-whatsapp{background:var(--ref-teal)!important;border-radius:12px!important;font-size:12px!important}
+.patient-quick-actions button{
+ background:var(--ref-teal)!important;border-radius:13px!important;
+ padding:12px 15px!important;font-size:13px!important;
+}
+.patient-quick-actions button:nth-child(2){background:#dff0f0!important;color:#126b73!important}
+.patient-feature-list{gap:9px!important}
+.patient-feature{
+ background:linear-gradient(105deg,#e5f4f4,#f0f9f8)!important;
+ border:1px solid #c8e4e3!important;border-radius:15px!important;
+ padding:12px 13px!important;color:var(--ref-ink)!important;
+}
+.feature-symbol{
+ width:43px!important;height:43px!important;flex-basis:43px!important;
+ border-radius:12px!important;background:var(--ref-teal)!important;font-size:21px!important;
+}
+.feature-symbol.green{background:#218879!important}
+.feature-symbol.blue{background:#327b91!important}
+.patient-feature b{font-size:14px!important;font-weight:800!important}
+.patient-feature small{font-size:10px!important;color:#728a8e!important}
+.patient-feature i{color:var(--ref-teal)!important}
+.patient-section-title{font-size:16px!important;font-weight:850!important;color:var(--ref-ink)!important;margin:22px 2px 11px!important}
+.patient-exam-card,.patient-purchases article,.patient-balance{
+ border:1px solid #dce9e9!important;border-radius:16px!important;
+ box-shadow:0 3px 12px rgba(17,63,70,.045)!important;
+}
+.patient-exam-actions button{background:#e9f3f3!important;color:var(--ref-teal-dark)!important}
+.patient-rx{background:#eaf3f3!important;border-radius:13px!important}
+.patient-rx .rx-eye.od{background:#d7eeee!important;color:#087984!important}
+.patient-rx .rx-eye.os{background:#e2eeee!important;color:#176b72!important}
+.patient-exam-tools button{
+ border:1px solid #cbe4e3!important;background:#f0f8f7!important;
+ color:#087a83!important;border-radius:11px!important;padding:9px 10px!important;
+}
+.patient-papers{
+ border:1px solid #dce9e9!important;border-radius:16px!important;background:#fff!important;
+}
+.patient-papers button{background:#e6f4f3!important;color:var(--ref-teal-dark)!important;border-radius:12px!important}
+.patient-balance b{color:var(--ref-teal-dark)!important}
+.patient-search-shell{
+ border:1px solid #d5e7e7!important;background:#fff!important;border-radius:15px!important;
+ box-shadow:0 3px 12px rgba(17,63,70,.045)!important;
+}
+.patient-search-shell input{font-size:15px!important;color:var(--ref-ink)!important}
+.patient-directory{gap:10px!important}
+.patient-directory-card{
+ min-height:86px!important;padding:11px 13px!important;border-radius:16px!important;
+ border:1px solid #d9e8e8!important;background:#fff!important;
+ box-shadow:0 3px 10px rgba(17,63,70,.04)!important;
+}
+.patient-directory-avatar{width:53px!important;height:53px!important;flex-basis:53px!important;font-size:19px!important;background:#e3f2f1!important;color:#0b7d86!important}
+.patient-directory-info b{font-size:16px!important;font-weight:800!important;color:var(--ref-ink)!important}
+.patient-directory-info small{font-size:11px!important;color:#839598!important}
+.patient-directory-date{background:#e7f4f3!important;color:#16838a!important;border-radius:12px!important;padding:7px 9px!important}
+.patient-directory-date b{font-size:11px!important}
+.patient-directory-glasses{display:none!important}
+.exam-entry-shell{gap:12px!important}
+.exam-entry-patient,.exam-entry-eye,.exam-entry-extra,.exam-entry-notes{
+ background:#fff!important;border:1px solid #dce9e9!important;border-radius:17px!important;
+ box-shadow:0 3px 12px rgba(17,63,70,.04)!important;padding:14px!important;
+}
+.exam-entry-shell h3{font-size:14px!important;font-weight:850!important;color:var(--ref-ink)!important;margin:0 0 12px!important}
+.exam-entry-eye{background:#eaf5f4!important;border-color:#d0e7e5!important}
+.exam-entry-eye h3{color:#087982!important}
+#module-form label{font-size:12px!important;font-weight:700!important;color:#506970!important}
+#module-form input,#module-form select,#module-form textarea{
+ min-height:43px!important;border:1px solid #d7e4e4!important;border-radius:11px!important;
+ background:#fbfdfd!important;color:#183442!important;padding:9px 11px!important;
+ box-shadow:inset 0 1px 2px rgba(12,47,53,.025)!important;
+}
+#module-form input:focus,#module-form select:focus,#module-form textarea:focus{
+ outline:2px solid rgba(17,139,148,.18)!important;border-color:#2a9ba1!important;
+}
+#module-form .primary,.exam-save-button{
+ background:linear-gradient(110deg,#15949b,#08727d)!important;
+ color:#fff!important;border:0!important;border-radius:13px!important;
+ box-shadow:0 5px 13px rgba(8,115,125,.17)!important;
+ min-height:46px!important;font-weight:800!important;
+}
+@media(max-width:560px){
+ #module-panel{padding:0!important}
+ .patient-hero{padding:16px!important;border-radius:19px!important}
+ .patient-hero-copy h2{font-size:18px!important}
+ .patient-contact-actions a,.patient-contact-actions button{padding:9px 10px!important;font-size:11px!important}
+ .patient-feature{padding:10px!important}
+ .patient-feature b{font-size:13px!important}
+ .patient-directory-card{min-height:77px!important}
+ .patient-directory-avatar{width:46px!important;height:46px!important;flex-basis:46px!important}
+ .exam-entry-shell{gap:9px!important}
+ .exam-entry-patient,.exam-entry-eye,.exam-entry-extra,.exam-entry-notes{padding:11px!important;border-radius:14px!important}
+}
