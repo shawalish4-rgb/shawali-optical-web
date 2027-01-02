@@ -109,12 +109,30 @@ onAuthStateChanged(auth,async user=>{
 </script>
 <script>
 (function(){
- const overlay=document.getElementById("module-overlay"),frame=document.getElementById("module-frame");
- function openModule(key){if(!key)return;overlay.classList.remove("hidden");document.body.style.overflow="hidden";frame.src="./index.html#module="+encodeURIComponent(key);}
- function closeModule(){overlay.classList.add("hidden");document.body.style.overflow="";frame.src="about:blank";}
- document.querySelectorAll("[data-open-module]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openModule(el.dataset.openModule);}));
- document.getElementById("close-module-overlay").addEventListener("click",closeModule);
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!overlay.classList.contains("hidden"))closeModule();});
+ var overlay=document.getElementById("module-overlay");
+ var frame=document.getElementById("module-frame");
+ var close=document.getElementById("close-module-overlay");
+ function openModule(key){
+  if(!key||!overlay||!frame)return;
+  overlay.style.display="flex";
+  overlay.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  frame.src="./index.html#module="+encodeURIComponent(key);
+ }
+ function closeModule(){
+  if(!overlay)return;
+  overlay.style.display="none";
+  overlay.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+  if(frame)frame.src="about:blank";
+ }
+ if(overlay){overlay.style.display="none";overlay.style.position="fixed";overlay.style.inset="0";overlay.style.zIndex="99999";overlay.style.flexDirection="column";}
+ document.addEventListener("click",function(e){
+  var el=e.target&&e.target.closest?e.target.closest("[data-open-module]"):null;
+  if(el){e.preventDefault();e.stopPropagation();openModule(el.getAttribute("data-open-module"));}
+ },true);
+ if(close)close.addEventListener("click",closeModule);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModule();});
  window.shawaliOpenModule=openModule;
 })();
 </script></body>
