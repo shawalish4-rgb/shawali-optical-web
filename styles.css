@@ -624,7 +624,7 @@ body:has(#app-screen:not([hidden])) main{max-width:1280px;padding:0 48px;margin:
 
 
 /* Approved glossy 3D icons from the 4x4 sprite sheet */
-.tile-icon.icon-sprite{background-image:url('./icons/shawali-premium-3d.svg?v=navy-mauve-20270101')!important;background-size:400% 400%!important;background-repeat:no-repeat!important;background-color:transparent!important;border-radius:15px!important;box-shadow:none!important;width:58px;height:58px}
+.tile-icon.icon-sprite{background-image:url('./icons/shawali-premium-3d.svg?v=gold-luxe-20270102')!important;background-size:400% 400%!important;background-repeat:no-repeat!important;background-color:transparent!important;border-radius:15px!important;box-shadow:none!important;width:58px;height:58px}
 .tile-icon.icon-sprite-0{background-position:0% 0%!important}
 .tile-icon.icon-sprite-1{background-position:33.333333333333336% 0%!important}
 .tile-icon.icon-sprite-2{background-position:66.66666666666667% 0%!important}
