@@ -1,0 +1,16 @@
+[data-lucide]{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:middle}
+.reference-sidebar button [data-lucide]{width:18px;height:18px;margin-inline-end:11px;color:var(--gold,#b18a3b)}
+.tile-icon [data-lucide]{width:29px;height:29px}
+.saas-kpi-icon [data-lucide]{width:22px;height:22px}
+.saas-shortcuts>button>[data-lucide]{width:20px;height:20px}
+.sale-choice-icon [data-lucide]{width:23px;height:23px}
+.bottom-nav button>[data-lucide]{width:20px;height:20px;display:block;margin:0 auto 3px}
+.hero-eye [data-lucide],.hero-mascot [data-lucide]{width:27px;height:27px}
+.hero-bell [data-lucide]{width:19px;height:19px}
+.summary-card,.tile,.saas-status{font-variant-emoji:text}
+.saas-status{gap:6px;align-items:center}
+.saas-status [data-lucide]{width:13px;height:13px}
+.saas-status.s-0:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.saas-status.s-1:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.saas-status.s-2:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.saas-status.s-3:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
