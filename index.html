@@ -70,6 +70,30 @@
 </main>
 <nav class="bottom-nav" id="bottom-nav" hidden><button id="nav-settings">⚙<span>الإعدادات</span></button><button data-module="sales">◇<span>العروض</span></button><button data-module="exams">♧<span>التذكيرات</span></button><button class="active" data-nav="home">♙<span>المرضى</span></button></nav>
 <footer>© Shawali Optical · نظام إدارة المركز · المدير العام أخصائي البصريات: علاء الدين محمد شوالي</footer>
+<script>
+/* Runtime watchdog: expose module/CDN startup failures instead of leaving a dead login button. */
+(function(){
+  var ready=false;
+  window.addEventListener("shawali:app-ready",function(){ready=true;});
+  window.addEventListener("error",function(e){
+    var msg="تعذر تشغيل النظام: "+(e.message||"خطأ في تحميل أحد الملفات");
+    var node=document.getElementById("login-error");
+    if(node&&!ready) node.textContent=msg+" · حدّث الصفحة وحاول مجدداً.";
+    console.error("Shawali startup error",e.error||e.message||e);
+  });
+  window.addEventListener("unhandledrejection",function(e){
+    var node=document.getElementById("login-error");
+    if(node&&!ready) node.textContent="تعذر تشغيل النظام بسبب فشل اتصال أو تحميل. افحص الاتصال ثم أعد فتح الصفحة.";
+    console.error("Shawali startup rejection",e.reason);
+  });
+  setTimeout(function(){
+    if(!ready){
+      var node=document.getElementById("login-error");
+      if(node) node.textContent="النظام لم يكتمل تشغيله. قد يكون تحميل ملف التشغيل أو Firebase محجوباً؛ أعد فتح الصفحة أو جرّب Safari.";
+    }
+  },7000);
+})();
+</script>
 <script type="module" src="app.js?v=render-unblocked-20270102"></script><script src="experience-ui.js?v=render-unblocked-20270102"></script>
 <script src="saas-suite.js?v=render-unblocked-20270102"></script><script src="lucide-icons.js?v=render-unblocked-20270102"></script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});}</script>
