@@ -420,3 +420,32 @@ body{background:#edf3f3!important;color:var(--ref-ink)!important}
  .exam-entry-shell{gap:9px!important}
  .exam-entry-patient,.exam-entry-eye,.exam-entry-extra,.exam-entry-notes{padding:11px!important;border-radius:14px!important}
 }
+
+
+/* Refrapro exact patient examination form */
+.exam-ref-sheet{display:flex;flex-direction:column;gap:16px;padding:4px 0 100px;direction:rtl}
+.exam-ref-date{padding:4px 0 8px}
+.exam-ref-eye{background:#fff;border:1px solid #dfe7ed;border-right:6px solid #3678bd;border-radius:22px;padding:18px 16px 20px;box-shadow:0 3px 12px rgba(24,49,70,.06);display:flex;flex-direction:column;gap:12px}
+.exam-ref-eye.os{border-right-color:#8060d8}
+.exam-ref-eye h3{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:850;color:#17283e;margin:0 0 4px}
+.exam-ref-dot{width:12px;height:12px;border-radius:50%;background:#3678bd;display:inline-block}
+.exam-ref-eye.os .exam-ref-dot{background:#8060d8}
+.exam-ref-va,.exam-ref-rx,.exam-ref-pressure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.exam-ref-rx{grid-template-columns:repeat(3,minmax(0,1fr))}
+.exam-ref-eye h4{font-size:14px;color:#337e99;margin:8px 0 0;font-weight:850}
+.exam-ref-sheet label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:750;color:#5c6e83}
+.exam-ref-sheet input:not([type=checkbox]),.exam-ref-sheet select,.exam-ref-sheet textarea{width:100%;min-width:0;min-height:58px;border:2px solid #e1e8ee!important;border-radius:20px!important;background:#eef2f6!important;padding:12px 14px!important;font-size:16px!important;font-weight:750;color:#15263b!important}
+.exam-ref-sheet textarea{min-height:110px}
+.exam-ref-eye .exam-ref-retino{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;border:2px solid #e1e8ee;border-radius:40px;padding:13px 16px;margin-top:10px;color:#17283e;font-size:15px}
+.exam-ref-retino input{width:22px;height:22px;accent-color:#3f91aa}
+.exam-ref-addon,.exam-ref-squint{background:#e5f4f8;border:2px solid #a8d0dc;border-radius:22px;padding:16px}
+.exam-ref-addon h3,.exam-ref-squint h3{font-size:16px;color:#263c52;margin:0 0 12px}
+.exam-ref-addon p{font-size:13px;color:#627a8d;margin:10px 0 0}
+.exam-ref-bottom-fields{display:grid;grid-template-columns:1fr;gap:14px}
+.exam-ref-actions{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:#f4f7f9}
+.exam-ref-actions button{border:0;border-radius:50px;min-height:58px;font-size:17px;font-weight:850}
+.exam-ref-save{background:#438fa9;color:#fff}
+.exam-ref-cancel{background:#edf1f5;color:#17283e}
+#module-panel:has(.exam-ref-sheet){padding-bottom:0}
+#module-panel:has(.exam-ref-sheet) #module-form{display:block}
+@media(max-width:560px){.exam-ref-sheet{gap:13px}.exam-ref-eye{padding:15px 12px}.exam-ref-eye h3{font-size:17px}.exam-ref-sheet input:not([type=checkbox]),.exam-ref-sheet select{min-height:54px}.exam-ref-actions button{min-height:56px}}
