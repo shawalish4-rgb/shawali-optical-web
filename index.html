@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="premium-redesign.css?v=premium-20270102-1">
 <link rel="stylesheet" href="workspace-refinement.css?v=workspace-20270102-1">
 <link rel="stylesheet" href="enterprise-dashboard.css?v=enterprise-20270102-1">
-<link rel="stylesheet" href="medical-blue-theme.css?v=white-navy-20270102-2">\n<script>if(location.hash.includes("module="))document.documentElement.classList.add("shawali-module-embed");</script>
+<link rel="stylesheet" href="medical-blue-theme.css?v=white-navy-20270102-2">\n<script>if(location.hash.includes("module=")){document.documentElement.classList.add("shawali-module-embed");if(new URLSearchParams(location.hash.slice(1)).get("module")==="settings")document.documentElement.classList.add("shawali-settings-embed");}</script>
 <style>
 html.shawali-module-embed,html.shawali-module-embed body{min-height:100%;background:#f5f7fa!important}
 html.shawali-module-embed body>.app-header,
@@ -28,6 +28,9 @@ html.shawali-module-embed body>footer{display:none!important}
 html.shawali-module-embed #app-screen{display:block!important;min-height:100vh!important;padding:0!important;margin:0!important}
 html.shawali-module-embed #module-panel{display:block!important;position:relative!important;min-height:100vh!important;margin:0!important;padding:22px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#f5f7fa!important}
 html.shawali-module-embed #module-panel[hidden]{display:block!important}
+html.shawali-settings-embed #module-panel{display:none!important}
+html.shawali-settings-embed #app-screen>#settings-panel{display:block!important;position:relative!important;margin:24px!important;max-width:900px!important}
+html.shawali-settings-embed #app-screen>#settings-panel[hidden]{display:block!important}
 html.shawali-module-embed #module-panel .panel-head{position:sticky;top:0;z-index:3;background:#fff;border-radius:14px;padding:16px;margin:-4px -4px 18px}
 html.shawali-module-embed #module-form,html.shawali-module-embed #module-list{max-width:1200px;margin:0 auto}
 html.shawali-module-embed #module-form:not([hidden]){background:#fff;border:1px solid #e7edf1;border-radius:14px;padding:18px}
