@@ -1,0 +1,66 @@
+/* Shawali Optical — remove gold completely; unified medical-blue palette */
+:root{
+ --gold:#287db5!important;--gold-dark:#195d8b!important;--gold-soft:#eaf4fb!important;
+ --sh-gold:#287db5!important;--sh-gold2:#75b4d8!important;
+ --sw-gold:#287db5!important;--sw-gold-light:#d8ebf7!important;
+ --saas-gold:#287db5!important;
+ --ent-blue:#287db5!important;
+}
+html,body{background:#f4f8fb!important;color:#172b3f!important}
+.app-header,.bottom-nav,.login-card,.stats article,.dashboard-grid .tile,#module-panel{border-color:#dce7ef!important}
+.brand-mark,.hero-eye,.dashboard-grid .tile .tile-icon,.tile-icon{
+ background:linear-gradient(145deg,#245d86,#12334e)!important;color:#fff!important;border-color:#b8d6e9!important;
+}
+#settings-open,.customize-button,.secondary,.patient-edit-btn{
+ background:#f1f7fb!important;color:#205f8b!important;border-color:#d5e5f0!important;
+}
+#app-screen>.hero,.patient-hero,.patient-reminder{
+ background:linear-gradient(120deg,#fff 0%,#f1f7fb 100%)!important;
+ border-color:#d8e7f1!important;
+}
+.hero-bell,.reminder-icon,.feature-symbol,.summary-chevron,.summary-watermark{
+ color:#287db5!important;background:#eaf4fb!important;border-color:#d5e7f2!important;
+}
+.hero-branch-wrap,.patient-reminder,.patient-papers,.patient-balance{
+ border-color:#d6e6f0!important;background:#f5f9fc!important;
+}
+.hero-date,.eyebrow,.section-heading .gold-line,.gold-line,.saas-kicker{color:#287db5!important}
+.gold-line{background:#287db5!important}
+.home-summary .summary-card,.dashboard-grid .tile{
+ border-color:#dce7ef!important;background:#fff!important;
+}
+.home-summary .summary-card:after{background:#287db5!important}
+.home-summary .summary-overdue:after{background:#6d9fbe!important}
+.dashboard-grid .tile:hover{border-color:#8dbbd8!important}
+.dashboard-grid .tile .tile-icon{background:linear-gradient(145deg,#edf6fb,#dcecf6)!important;color:#287db5!important;border-color:#d2e5f1!important}
+.primary,.exam-ref-save,.patient-quick-actions button:first-child,.saas-primary{
+ background:linear-gradient(135deg,#3289bf,#1c6397)!important;color:#fff!important;border-color:#1c6397!important;
+ box-shadow:0 7px 18px rgba(36,119,183,.18)!important;
+}
+.bottom-nav button.active,.reference-sidebar button.sidebar-active{
+ background:linear-gradient(110deg,#e6f2f9,#c5dfef)!important;color:#123b59!important;
+}
+.reference-sidebar{background:linear-gradient(180deg,#102a43,#0b2034)!important}
+.reference-sidebar .sidebar-brand{color:#d9efff!important}
+#module-panel:before{background:linear-gradient(90deg,#1c6397,#8bc3e2,#1c6397)!important}
+#module-form input:focus,#module-form select:focus,#module-form textarea:focus,
+input:focus,select:focus,textarea:focus{border-color:#6da9ce!important;outline-color:#b9d9ec!important}
+#module-list .patient-hero,.patient-avatar-large,.patient-reminder,.patient-balance,
+.patient-feature,.patient-papers,.exam-ref-eye,.exam-ref-addon,.exam-ref-squint{
+ border-color:#dce8f0!important;
+}
+.patient-avatar-large,.reminder-icon,.feature-symbol{background:#eaf4fb!important;color:#246f9f!important}
+.patient-contact-actions .whatsapp{border-color:#c9dfd1!important}
+.patient-rx{background:#f8fbfd!important;border-color:#dce7ef!important}
+.exam-ref-eye{border-top-color:#287db5!important}
+.exam-ref-retino{background:#f1f7fb!important}
+.exam-ref-actions button:focus-visible,#module-panel button:focus-visible{outline-color:#83b9d8!important}
+.saas-primary{background:linear-gradient(135deg,#3289bf,#1c6397)!important}
+.saas-kicker{color:#287db5!important}
+.login-wrap{background:linear-gradient(135deg,#f4f8fb,#eaf2f8)!important}
+.login-card{border-color:#dce8f0!important}
+@media(max-width:760px){
+ .bottom-nav{border-color:#dce7ef!important}
+ .reference-sidebar{background:#fff!important;border:1px solid #dce7ef!important}
+ .reference-sidebar button.sidebar-active{background:#e5f2fa!important}
+}
