@@ -499,3 +499,68 @@ body{background:#edf3f3!important;color:var(--ref-ink)!important}
   .exam-ref-sheet select{min-height:42px!important;padding:8px 6px!important;font-size:13px!important;border-radius:11px!important}
   .exam-ref-eye .exam-ref-retino{font-size:10px!important;padding:8px 5px!important;gap:4px!important}
 }
+
+
+/* Full-page module navigation */
+#app-screen:has(#module-panel:not([hidden])) .reference-sidebar,
+#app-screen:has(#module-panel:not([hidden]))>.hero,
+#app-screen:has(#module-panel:not([hidden]))>.home-summary,
+#app-screen:has(#module-panel:not([hidden]))>.section-heading,
+#app-screen:has(#module-panel:not([hidden]))>.dashboard-grid,
+#app-screen:has(#module-panel:not([hidden]))>.floating-add,
+#app-screen:has(#module-panel:not([hidden]))>.toolbar,
+#app-screen:has(#module-panel:not([hidden]))>#sale-choice-sheet,
+#app-screen:has(#module-panel:not([hidden]))>.bottom-nav{
+  display:none!important;
+}
+#app-screen:has(#module-panel:not([hidden])) #module-panel{
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:1000!important;
+  width:100%!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  box-sizing:border-box!important;
+  padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))!important;
+  margin:0!important;
+  background:#edf3f3!important;
+}
+#app-screen:has(#module-panel:not([hidden])) #module-panel>.panel-head{
+  position:sticky!important;
+  top:0!important;
+  z-index:30!important;
+  display:flex!important;
+  align-items:center!important;
+  padding:8px 0 14px!important;
+  margin:0 0 12px!important;
+  background:#edf3f3!important;
+}
+#app-screen:has(#module-panel:not([hidden])) #close-panel{
+  min-width:44px!important;
+  min-height:44px!important;
+  border-radius:14px!important;
+  font-size:0!important;
+  background:#fff!important;
+  border:1px solid #d5e4e4!important;
+  color:#08737d!important;
+}
+#app-screen:has(#module-panel:not([hidden])) #close-panel::after{
+  content:"رجوع"!important;
+  font-size:13px!important;
+  font-weight:800!important;
+}
+#app-screen:has(#module-panel:not([hidden])) #module-title{
+  font-size:21px!important;
+}
+body:has(#app-screen #module-panel:not([hidden])){
+  overflow:hidden!important;
+}
+@media(min-width:700px){
+ #app-screen:has(#module-panel:not([hidden])) #module-panel{
+  padding-left:max(28px,calc((100vw - 1120px)/2))!important;
+  padding-right:max(28px,calc((100vw - 1120px)/2))!important;
+ }
+}
