@@ -134,6 +134,13 @@ onAuthStateChanged(auth,async user=>{
  if(close)close.addEventListener("click",closeModule);
  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModule();});
  window.shawaliOpenModule=openModule;
+ var sidebar=document.getElementById("sidebar"),menu=document.getElementById("menu"),backdrop=document.getElementById("overlay");
+ function closeMenu(){if(sidebar)sidebar.classList.remove("open");if(backdrop)backdrop.classList.remove("open");if(menu)menu.setAttribute("aria-expanded","false");}
+ if(menu)menu.addEventListener("click",function(){var opened=sidebar&&sidebar.classList.toggle("open");if(backdrop)backdrop.classList.toggle("open",!!opened);menu.setAttribute("aria-expanded",opened?"true":"false");});
+ if(backdrop)backdrop.addEventListener("click",closeMenu);
+ document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("[data-open-module]"))closeMenu();},false);
+ var logout=document.getElementById("dashboard-logout");
+ if(logout)logout.addEventListener("click",function(){try{var f=frame&&frame.contentWindow;if(f&&f.document){var b=f.document.getElementById("logout");if(b){b.click();return;}}}catch(err){}window.location.href="./index.html#logout";});
 })();
 </script></body>
 </html>
