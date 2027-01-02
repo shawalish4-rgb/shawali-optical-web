@@ -1,0 +1,16 @@
+(()=>{'use strict';
+const root=document.documentElement;
+const saved=(()=>{try{return localStorage.getItem('shawali-theme')}catch(_){return null}})();
+const preferred=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+function applyTheme(theme){root.dataset.theme=theme;try{localStorage.setItem('shawali-theme',theme)}catch(_){}const b=document.getElementById('theme-toggle');if(b){const dark=theme==='dark';b.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');b.setAttribute('aria-pressed',String(dark));b.querySelector('.theme-glyph').textContent=dark?'☀':'☾';b.querySelector('.theme-label').textContent=dark?'الوضع النهاري':'الوضع الليلي'}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#111722':'#b28b45'}
+applyTheme(saved==='dark'||saved==='light'?saved:preferred);
+function ready(){const account=document.getElementById('account-box');if(account&&!document.getElementById('theme-toggle')){const b=document.createElement('button');b.type='button';b.id='theme-toggle';b.className='theme-toggle';b.innerHTML='<span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">الوضع الليلي</span>';b.addEventListener('click',()=>applyTheme(root.dataset.theme==='dark'?'light':'dark'));account.insertBefore(b,account.firstChild);applyTheme(root.dataset.theme||'light')}
+let toast=document.getElementById('ui-toast');if(!toast){toast=document.createElement('div');toast.id='ui-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast)}
+let toastTimer;window.shawaliToast=(message)=>{toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)};
+const revealTargets=document.querySelectorAll('.hero,.home-summary,.section-heading,.dashboard-grid .tile,.toolbar');if('IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.08});revealTargets.forEach(el=>{el.classList.add('reveal-ready');io.observe(el)})}
+document.addEventListener('click',e=>{const button=e.target.closest('button[data-module],button[data-nav],.summary-card');if(button){const name=button.dataset.module||button.dataset.nav;if(name&&name!=='home')window.shawaliToast('جارٍ فتح القسم…');}});
+document.addEventListener('submit',e=>{if(e.target.id==='login-form')window.shawaliToast('جارٍ التحقق من بيانات الدخول…');if(e.target.id==='module-form')window.shawaliToast('جارٍ حفظ البيانات…')},true);
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){const search=document.getElementById('patient-search');if(search){e.preventDefault();search.focus()}}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+})();
