@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+500;600;700;800;900&display=swap');
 :root{font-family:'Cairo',system-ui,sans-serif;color:#202b3c;background:#f5f6f8;--ink:#202b3c;--muted:#788394;--gold:#b99550;--gold-dark:#8b6b30;--gold-soft:#f5f0e5;--line:#e7e9ee;--surface:#fff;--shadow:0 8px 26px rgba(28,39,58,.055)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f8;color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.65}button,input,select,textarea{font:inherit}button{cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
 .app-header{position:sticky;top:0;z-index:50;min-height:76px;height:auto;padding:12px clamp(16px,3vw,42px);background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(20,30,48,.035)}
