@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#192e40">
+<title>Shawali Optical | محوّل مقاس العدسات اللاصقة</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Tajawal','sans-serif']},colors:{medical:{50:'#f5f8fa',100:'#eaf0f4',200:'#d5e0e8',600:'#3d6077',700:'#304d62',800:'#243d50',900:'#192e40'},gold:{400:'#c6a96a',500:'#b79754'}}}}};</script>
+<style>
+*{box-sizing:border-box}body{font-family:Tajawal,sans-serif;background:#f5f7fa;color:#263747}.panel{background:#fff;border:1px solid #e9eef2;border-radius:15px}.field{width:100%;border:1px solid #dfe6eb;border-radius:9px;padding:11px 12px;background:#fff;outline:none;font:inherit;font-size:14px;min-width:0}.field:focus{border-color:#53758b;box-shadow:0 0 0 3px #53758b18}.label{font-size:12px;font-weight:700;color:#73818c;display:block;margin-bottom:7px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:11px 16px;font-weight:700;font-size:14px}.primary{background:#192e40;color:#fff}.muted{background:#f2f5f7;color:#304d62}.result{background:#f5f8fa;border:1px solid #e8eef2;border-radius:11px;padding:13px}.result b{font-size:20px;color:#192e40;display:block;margin-top:5px}.eye{border:1px solid #e5ebef;border-radius:12px;padding:16px;background:#fbfcfd}.notice{background:#fffaf0;border:1px solid #f0e4c8;color:#806a3e;border-radius:11px;padding:13px}
+</style></head>
+<body>
+<header class="bg-white border-b border-gray-100 sticky top-0 z-20"><div class="max-w-[1250px] mx-auto px-4 sm:px-7 py-4 flex items-center justify-between gap-3"><a href="./dashboard-preview.html" class="flex items-center gap-3 no-underline"><div class="w-11 h-11 rounded-xl bg-medical-900 flex items-center justify-center"><i data-lucide="glasses" class="w-6 h-6 text-gold-400"></i></div><div><b class="text-medical-900 text-lg">Shawali Optical</b><p class="text-xs text-gray-400">نظام إدارة المركز</p></div></a><a href="./dashboard-preview.html" class="btn muted"><i data-lucide="layout-dashboard" class="w-4 h-4"></i>لوحة التحكم</a></div></header>
+<main class="max-w-[1250px] mx-auto px-4 sm:px-7 py-7">
+<div class="mb-6"><div class="text-xs text-gray-400 mb-2">الرئيسية / العدسات اللاصقة / محوّل المقاسات</div><h1 class="text-2xl sm:text-3xl font-extrabold text-medical-900">تحويل مقاس النظارة إلى عدسة لاصقة</h1><p class="text-sm text-gray-500 mt-2">حساب تقريبي لتأثير مسافة العدسة عن القرنية، مع عرض نتيجة كل عين.</p></div>
+<div class="notice flex gap-3 items-start mb-5"><i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5"></i><p class="text-sm leading-6">التحويل الحسابي لا يحدد ملاءمة العدسة اللاصقة أو قوتها النهائية وحده. يجب التحقق من الوصفة وتجربة العدسة وملاءمتها سريرياً قبل الصرف، خصوصاً في الاستجماتيزم والعدسات التوريك.</p></div>
+<section class="panel p-4 sm:p-5 mb-5"><div class="flex items-center gap-2 mb-4"><i data-lucide="sliders-horizontal" class="w-5 h-5 text-gold-500"></i><h2 class="font-extrabold text-medical-900">إعدادات التحويل</h2></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-4"><label><span class="label">مسافة العدسة عن القرنية (Vertex Distance)</span><select id="vertex" class="field"><option value="10">10 mm</option><option value="12" selected>12 mm</option><option value="13">13 mm</option><option value="14">14 mm</option><option value="15">15 mm</option></select></label><label><span class="label">دقة التقريب</span><select id="rounding" class="field"><option value="0.25" selected>0.25 D</option><option value="0.50">0.50 D</option></select></label><div class="flex items-end"><button id="calculate" class="btn primary w-full"><i data-lucide="calculator" class="w-4 h-4"></i>احسب المقاس</button></div></div></section>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+<section class="panel p-4 sm:p-5"><div class="flex items-center justify-between mb-4"><div><h2 class="font-extrabold text-medical-900">العين اليمنى <span class="text-xs text-gray-400 mr-1">OD</span></h2><p class="text-xs text-gray-400 mt-1">مقاس النظارة الحالي</p></div><span class="text-xs font-bold text-medical-700 bg-medical-100 rounded-lg px-3 py-2">OD</span></div><div class="grid grid-cols-2 sm:grid-cols-3 gap-3"><label><span class="label">SPH</span><input id="odSph" type="number" step=".25" value="0.00" class="field" dir="ltr"></label><label><span class="label">CYL</span><input id="odCyl" type="number" step=".25" value="0.00" class="field" dir="ltr"></label><label><span class="label">AXIS</span><input id="odAxis" type="number" min="0" max="180" step="1" value="0" class="field" dir="ltr"></label></div><div class="mt-4 grid grid-cols-3 gap-2"><div class="result"><span class="text-xs text-gray-500">SPH للعدسة</span><b id="odOutSph" dir="ltr">—</b></div><div class="result"><span class="text-xs text-gray-500">CYL للعدسة</span><b id="odOutCyl" dir="ltr">—</b></div><div class="result"><span class="text-xs text-gray-500">AXIS</span><b id="odOutAxis" dir="ltr">—</b></div></div></section>
+<section class="panel p-4 sm:p-5"><div class="flex items-center justify-between mb-4"><div><h2 class="font-extrabold text-medical-900">العين اليسرى <span class="text-xs text-gray-400 mr-1">OS</span></h2><p class="text-xs text-gray-400 mt-1">مقاس النظارة الحالي</p></div><span class="text-xs font-bold text-medical-700 bg-medical-100 rounded-lg px-3 py-2">OS</span></div><div class="grid grid-cols-2 sm:grid-cols-3 gap-3"><label><span class="label">SPH</span><input id="osSph" type="number" step=".25" value="0.00" class="field" dir="ltr"></label><label><span class="label">CYL</span><input id="osCyl" type="number" step=".25" value="0.00" class="field" dir="ltr"></label><label><span class="label">AXIS</span><input id="osAxis" type="number" min="0" max="180" step="1" value="0" class="field" dir="ltr"></label></div><div class="mt-4 grid grid-cols-3 gap-2"><div class="result"><span class="text-xs text-gray-500">SPH للعدسة</span><b id="osOutSph" dir="ltr">—</b></div><div class="result"><span class="text-xs text-gray-500">CYL للعدسة</span><b id="osOutCyl" dir="ltr">—</b></div><div class="result"><span class="text-xs text-gray-500">AXIS</span><b id="osOutAxis" dir="ltr">—</b></div></div></section>
+</div>
+<div class="panel p-4 sm:p-5"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="font-extrabold text-medical-900">ملخص التحويل</h2><p id="status" class="text-xs text-gray-400 mt-1">أدخل المقاسات ثم اضغط احسب المقاس.</p></div><button id="reset" class="btn muted">مسح المقاسات</button></div><div id="summary" class="hidden mt-4 border-t border-gray-100 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="result"><span class="text-xs text-gray-500">الوصفة المقترحة للعين اليمنى OD</span><b id="odSummary" dir="ltr">—</b></div><div class="result"><span class="text-xs text-gray-500">الوصفة المقترحة للعين اليسرى OS</span><b id="osSummary" dir="ltr">—</b></div></div></div>
+<p class="text-center text-xs text-gray-400 mt-7">Shawali Optical Management System · أداة حسابية مساعدة للمعاينة</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function roundPower(v,step){return Math.round(v/step)*step}
+function fmt(v){const n=Math.abs(v)<0.0001?0:v;return (n>0?'+':'')+n.toFixed(2)}
+function convert(prefix,d,step){
+ const sph=Number($(prefix+'Sph').value),cyl=Number($(prefix+'Cyl').value),axis=Number($(prefix+'Axis').value);
+ if(!Number.isFinite(sph)||!Number.isFinite(cyl)||!Number.isFinite(axis))throw Error('يرجى إدخال قيم رقمية صحيحة لكل عين.');
+ if(axis<0||axis>180)throw Error('قيمة AXIS يجب أن تكون بين 0 و180.');
+ const meridian1=sph,meridian2=sph+cyl;
+ const convertMeridian=f=>f/(1-(d*f));
+ const c1=convertMeridian(meridian1),c2=convertMeridian(meridian2);
+ const outSph=roundPower(c1,step),outCyl=roundPower(c2-c1,step);
+ const outAxis=Math.abs(outCyl)<0.001?0:axis;
+ return {sph:outSph,cyl:outCyl,axis:outAxis,text:fmt(outSph)+' / '+fmt(outCyl)+' × '+outAxis};
+}
+function calculate(){
+ try{
+ const d=Number($('vertex').value)/1000,step=Number($('rounding').value);
+ const od=convert('od',d,step),os=convert('os',d,step);
+ for(const [p,r] of [['od',od],['os',os]]){
+ $(p+'OutSph').textContent=fmt(r.sph);$(p+'OutCyl').textContent=fmt(r.cyl);$(p+'OutAxis').textContent=String(r.axis);
+ }
+ $('odSummary').textContent=od.text;$('osSummary').textContent=os.text;$('summary').classList.remove('hidden');
+ $('status').textContent='تم الحساب باستخدام مسافة '+$('vertex').value+' mm وتقريب '+step.toFixed(2)+' D.';
+ }catch(e){$('status').textContent=e.message;$('summary').classList.add('hidden')}
+}
+$('calculate').addEventListener('click',calculate);
+$('reset').addEventListener('click',()=>{['od','os'].forEach(p=>{ $(p+'Sph').value='0.00';$(p+'Cyl').value='0.00';$(p+'Axis').value='0';['Sph','Cyl','Axis'].forEach(k=>$(p+'Out'+k).textContent='—')});$('summary').classList.add('hidden');$('status').textContent='تم مسح المقاسات.'});
+lucide.createIcons();
+</script></body></html>
