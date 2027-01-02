@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f7fa">
-<title>Shawali Optical | لوحة التحكم التجريبية</title>
+<title>Shawali Optical | لوحة التحكم</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,31 +24,31 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Tajawal','sans-serif']},color
 <div class="px-5 py-5"><div class="bg-medical-50 rounded-xl p-4"><p class="text-xs text-gray-400 mb-2">الإدارة العامة</p><p class="text-sm font-bold text-medical-900">أ. علاء الدين محمد شوالي</p><p class="text-xs text-gray-500 mt-1">أخصائي البصريات</p></div></div>
 <nav class="flex-1 px-4 overflow-y-auto"><p class="text-xs font-bold text-gray-400 px-3 mb-3">القائمة الرئيسية</p><div class="space-y-1">
 <button class="nav active" data-page="dashboard"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>لوحة التحكم</button>
-<a class="nav" href="./patients-preview.html" style="text-decoration:none"><i data-lucide="users" class="w-5 h-5"></i>ملفات المرضى</a>
-<button class="nav" data-page="exams"><i data-lucide="eye" class="w-5 h-5"></i>فحص النظر</button>
-<a class="nav" href="./sales-preview.html" style="text-decoration:none"><i data-lucide="shopping-cart" class="w-5 h-5"></i>المبيعات والفواتير</a>
-<a class="nav" href="./inventory-preview.html" style="text-decoration:none"><i data-lucide="package" class="w-5 h-5"></i>المخزون والمنتجات</a>\n<a class="nav" href="./purchases-preview.html" style="text-decoration:none"><i data-lucide="truck" class="w-5 h-5"></i>المشتريات والتوريد</a>\n<a class="nav" href="./suppliers-preview.html" style="text-decoration:none"><i data-lucide="contact" class="w-5 h-5"></i>إدارة الموردين</a>
-<a class="nav" href="./contact-lens-converter-preview.html" style="text-decoration:none"><i data-lucide="contact-round" class="w-5 h-5"></i>تحويل مقاس العدسات اللاصقة</a>
+<a class="nav" href="./index.html#module=customers" style="text-decoration:none"><i data-lucide="users" class="w-5 h-5"></i>ملفات المرضى</a>
+<a class="nav" href="./index.html#module=exams" style="text-decoration:none"><i data-lucide="eye" class="w-5 h-5"></i>فحص النظر</a>
+<a class="nav" href="./index.html#module=sales" style="text-decoration:none"><i data-lucide="shopping-cart" class="w-5 h-5"></i>المبيعات والفواتير</a>
+<a class="nav" href="./index.html#module=stock" style="text-decoration:none"><i data-lucide="package" class="w-5 h-5"></i>المخزون والمنتجات</a>\n<a class="nav" href="./index.html#module=purchases" style="text-decoration:none"><i data-lucide="truck" class="w-5 h-5"></i>المشتريات والتوريد</a>\n<a class="nav" href="./index.html#module=staff" style="text-decoration:none"><i data-lucide="contact" class="w-5 h-5"></i>إدارة الموردين</a>
+<a class="nav" href="./index.html#module=conversion" style="text-decoration:none"><i data-lucide="contact-round" class="w-5 h-5"></i>تحويل مقاس العدسات اللاصقة</a>
 </div><div class="my-5 border-t border-gray-100"></div><p class="text-xs font-bold text-gray-400 px-3 mb-3">الإدارة والتشغيل</p><div class="space-y-1">
-<a class="nav" href="./employees-preview.html" style="text-decoration:none"><i data-lucide="user-round-cog" class="w-5 h-5"></i>شؤون الموظفين</a>
-<a class="nav" href="./branches-preview.html" style="text-decoration:none"><i data-lucide="building-2" class="w-5 h-5"></i>إدارة الفروع</a>
-<a class="nav" href="./finance-preview.html" style="text-decoration:none"><i data-lucide="wallet" class="w-5 h-5"></i>الحسابات والصندوق</a>
-<a class="nav" href="./reports-preview.html" style="text-decoration:none"><i data-lucide="chart-no-axes-combined" class="w-5 h-5"></i>التقارير والإحصائيات</a>
-</div><div class="my-5 border-t border-gray-100"></div><a class="nav" href="./settings-preview.html" style="text-decoration:none"><i data-lucide="settings" class="w-5 h-5"></i>الإعدادات والصلاحيات</a></nav>
-<div class="p-4 border-t border-gray-100"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-medical-100 flex items-center justify-center"><i data-lucide="user-round" class="w-5 h-5 text-medical-700"></i></div><div class="flex-1"><p class="text-sm font-bold text-medical-900">المدير العام</p><p class="text-xs text-gray-400">حساب تجريبي للواجهة</p></div><i data-lucide="shield-check" class="w-5 h-5 text-gold-500"></i></div></div>
+<a class="nav" href="./index.html#module=staff" style="text-decoration:none"><i data-lucide="user-round-cog" class="w-5 h-5"></i>شؤون الموظفين</a>
+<a class="nav" href="./index.html#module=branches" style="text-decoration:none"><i data-lucide="building-2" class="w-5 h-5"></i>إدارة الفروع</a>
+<a class="nav" href="./index.html#module=finance" style="text-decoration:none"><i data-lucide="wallet" class="w-5 h-5"></i>الحسابات والصندوق</a>
+<a class="nav" href="./index.html#module=reports" style="text-decoration:none"><i data-lucide="chart-no-axes-combined" class="w-5 h-5"></i>التقارير والإحصائيات</a>
+</div><div class="my-5 border-t border-gray-100"></div><a class="nav" href="./index.html#module=settings" style="text-decoration:none"><i data-lucide="settings" class="w-5 h-5"></i>الإعدادات والصلاحيات</a></nav>
+<div class="p-4 border-t border-gray-100"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-medical-100 flex items-center justify-center"><i data-lucide="user-round" class="w-5 h-5 text-medical-700"></i></div><div class="flex-1"><p class="text-sm font-bold text-medical-900">المدير العام</p><p id="account-role" class="text-xs text-gray-400">جارٍ التحقق من الحساب…</p></div><i data-lucide="shield-check" class="w-5 h-5 text-gold-500"></i></div></div>
 </aside>
 <main class="main min-h-screen">
 <header class="bg-white border-b border-gray-100 sticky top-0 z-30"><div class="px-5 lg:px-8 py-4 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><button id="menu" class="lg:hidden w-10 h-10 rounded-lg border border-gray-200 flex items-center justify-center" aria-label="فتح القائمة" aria-expanded="false"><i data-lucide="menu" class="w-5 h-5"></i></button><div><h2 class="text-lg font-extrabold text-medical-900">لوحة التحكم</h2><p class="text-xs text-gray-400 mt-1">نظرة عامة على أداء المركز</p></div></div><div class="flex items-center gap-3"><div class="hidden sm:flex items-center gap-2 border border-gray-200 rounded-lg px-3 py-2"><i data-lucide="map-pin" class="w-4 h-4 text-medical-600"></i><select id="branch" class="text-sm font-semibold bg-transparent outline-none text-medical-900"><option>جميع الفروع</option><option>فرع شارع جلال</option><option>فرع الأقصى</option><option>فرع النص</option></select></div><button class="relative w-10 h-10 border border-gray-200 rounded-lg flex items-center justify-center" aria-label="الإشعارات"><i data-lucide="bell" class="w-5 h-5 text-gray-500"></i><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-red-500 border border-white"></span></button><div class="w-10 h-10 rounded-full bg-medical-900 flex items-center justify-center"><i data-lucide="user-round" class="w-5 h-5 text-white"></i></div></div></div></header>
 <div class="p-5 lg:p-8 max-w-[1600px] mx-auto">
 <section class="flex flex-wrap items-center justify-between gap-4 mb-7"><div><h2 class="text-xl font-extrabold text-medical-900">مرحباً بك في Shawali Optical</h2><p class="text-sm text-gray-500 mt-2">إليك ملخص أداء المركز اليوم.</p></div><div class="flex items-center gap-2 text-sm text-gray-500 bg-white border border-gray-100 rounded-lg px-4 py-2.5"><i data-lucide="calendar-days" class="w-4 h-4 text-medical-600"></i><span id="date"></span></div></section>
 <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-7">
-<div class="stat"><div class="flex justify-between items-start"><div><p class="text-sm text-gray-500 font-semibold">إجمالي المبيعات</p><h3 class="text-2xl font-extrabold text-medical-900 mt-3">₪ 18,450</h3></div><div class="iconbox bg-blue-50"><i data-lucide="wallet" class="w-6 h-6 text-blue-600"></i></div></div><div class="mt-4 flex gap-2 text-xs text-gray-400"><span class="text-green-600 font-bold">+12.5%</span><span>مقارنة بالفترة السابقة</span></div></div>
-<div class="stat"><div class="flex justify-between items-start"><div><p class="text-sm text-gray-500 font-semibold">عدد المرضى</p><h3 class="text-2xl font-extrabold text-medical-900 mt-3">1,284</h3></div><div class="iconbox bg-purple-50"><i data-lucide="users" class="w-6 h-6 text-purple-600"></i></div></div><div class="mt-4 flex gap-2 text-xs text-gray-400"><span class="text-green-600 font-bold">+8.2%</span><span>مقارنة بالفترة السابقة</span></div></div>
-<div class="stat"><div class="flex justify-between items-start"><div><p class="text-sm text-gray-500 font-semibold">فحوصات النظر</p><h3 class="text-2xl font-extrabold text-medical-900 mt-3">36</h3></div><div class="iconbox bg-emerald-50"><i data-lucide="eye" class="w-6 h-6 text-emerald-600"></i></div></div><div class="mt-4 flex gap-2 text-xs text-gray-400"><span class="text-green-600 font-bold">+6.4%</span><span>مقارنة بالفترة السابقة</span></div></div>
-<div class="stat"><div class="flex justify-between items-start"><div><p class="text-sm text-gray-500 font-semibold">فواتير المبيعات</p><h3 class="text-2xl font-extrabold text-medical-900 mt-3">42</h3></div><div class="iconbox bg-amber-50"><i data-lucide="receipt" class="w-6 h-6 text-amber-600"></i></div></div><div class="mt-4 flex gap-2 text-xs text-gray-400"><span class="text-green-600 font-bold">+4.8%</span><span>مقارنة بالفترة السابقة</span></div></div>
+<div class="stat"><div class="flex justify-between items-start"><div><p class="text-sm text-gray-500 font-semibold">إجمالي المبيعات</p><h3 id="total-sales" class="text-2xl font-extrabold text-medical-900 mt-3">—</h3></div><div class="iconbox bg-blue-50"><i data-lucide="wallet" class="w-6 h-6 text-blue-600"></i></div></div><div class="mt-4 flex gap-2 text-xs text-gray-400"><span class="text-green-600 font-bold">+12.5%</span><span>مقارنة بالفترة السابقة</span></div></div>
+<div class="stat"><div class="flex justify-between items-start"><div><p class="text-sm text-gray-500 font-semibold">عدد المرضى</p><h3 id="total-patients" class="text-2xl font-extrabold text-medical-900 mt-3">—</h3></div><div class="iconbox bg-purple-50"><i data-lucide="users" class="w-6 h-6 text-purple-600"></i></div></div><div class="mt-4 flex gap-2 text-xs text-gray-400"><span class="text-green-600 font-bold">+8.2%</span><span>مقارنة بالفترة السابقة</span></div></div>
+<div class="stat"><div class="flex justify-between items-start"><div><p class="text-sm text-gray-500 font-semibold">فحوصات النظر</p><h3 id="total-exams" class="text-2xl font-extrabold text-medical-900 mt-3">—</h3></div><div class="iconbox bg-emerald-50"><i data-lucide="eye" class="w-6 h-6 text-emerald-600"></i></div></div><div class="mt-4 flex gap-2 text-xs text-gray-400"><span class="text-green-600 font-bold">+6.4%</span><span>مقارنة بالفترة السابقة</span></div></div>
+<div class="stat"><div class="flex justify-between items-start"><div><p class="text-sm text-gray-500 font-semibold">فواتير المبيعات</p><h3 id="total-invoices" class="text-2xl font-extrabold text-medical-900 mt-3">—</h3></div><div class="iconbox bg-amber-50"><i data-lucide="receipt" class="w-6 h-6 text-amber-600"></i></div></div><div class="mt-4 flex gap-2 text-xs text-gray-400"><span class="text-green-600 font-bold">+4.8%</span><span>مقارنة بالفترة السابقة</span></div></div>
 </section>
 <section class="grid grid-cols-1 xl:grid-cols-3 gap-5 mb-7"><div class="panel xl:col-span-2 p-5 lg:p-6"><div class="flex flex-wrap justify-between items-center gap-3 mb-7"><div><h3 class="font-extrabold text-medical-900 text-base">تحليل المبيعات</h3><p class="text-xs text-gray-400 mt-1">نظرة عامة على حركة المبيعات الأسبوعية</p></div><select id="period" class="border border-gray-200 rounded-lg px-3 py-2 text-xs font-semibold bg-white outline-none"><option value="week">هذا الأسبوع</option><option value="month">هذا الشهر</option></select></div><div id="chart" class="flex items-end justify-between gap-3 h-48 px-2">
-<div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:35%"></div><span class="text-xs text-gray-400">السبت</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:55%"></div><span class="text-xs text-gray-400">الأحد</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:42%"></div><span class="text-xs text-gray-400">الاثنين</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar highlight w-full" style="height:85%"></div><span class="text-xs text-gray-400">الثلاثاء</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:65%"></div><span class="text-xs text-gray-400">الأربعاء</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:48%"></div><span class="text-xs text-gray-400">الخميس</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:30%"></div><span class="text-xs text-gray-400">الجمعة</span></div></div><div class="border-t border-gray-100 mt-5 pt-4 flex justify-between"><span class="text-xs text-gray-400">بيانات تجريبية للمعاينة</span><span class="text-xs font-bold text-medical-700">المبيعات الأسبوعية</span></div></div>
+<div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:35%"></div><span class="text-xs text-gray-400">السبت</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:55%"></div><span class="text-xs text-gray-400">الأحد</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:42%"></div><span class="text-xs text-gray-400">الاثنين</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar highlight w-full" style="height:85%"></div><span class="text-xs text-gray-400">الثلاثاء</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:65%"></div><span class="text-xs text-gray-400">الأربعاء</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:48%"></div><span class="text-xs text-gray-400">الخميس</span></div><div class="flex-1 flex flex-col items-center gap-3 h-full justify-end"><div class="bar w-full" style="height:30%"></div><span class="text-xs text-gray-400">الجمعة</span></div></div><div class="border-t border-gray-100 mt-5 pt-4 flex justify-between"><span id="dashboard-data-state" class="text-xs text-gray-400">جارٍ تحميل بيانات المركز…</span><span class="text-xs font-bold text-medical-700">المبيعات الأسبوعية</span></div></div>
 <div class="panel p-5 lg:p-6"><div class="mb-6"><h3 class="font-extrabold text-medical-900">ملخص التشغيل</h3><p class="text-xs text-gray-400 mt-1">مؤشرات تشغيل المركز</p></div><div class="space-y-6"><div><div class="flex justify-between text-sm mb-3"><span class="text-gray-500">طلبات قيد التجهيز</span><b>12</b></div><div class="h-2 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-medical-600 rounded-full" style="width:65%"></div></div></div><div><div class="flex justify-between text-sm mb-3"><span class="text-gray-500">طلبات جاهزة</span><b>8</b></div><div class="h-2 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width:45%"></div></div></div><div><div class="flex justify-between text-sm mb-3"><span class="text-gray-500">منتجات منخفضة المخزون</span><b>5</b></div><div class="h-2 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:30%"></div></div></div><div><div class="flex justify-between text-sm mb-3"><span class="text-gray-500">الموظفون النشطون</span><b>6</b></div><div class="h-2 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-blue-500 rounded-full" style="width:80%"></div></div></div></div></div></section>
 <section class="grid grid-cols-1 xl:grid-cols-2 gap-5"><div class="panel p-5 lg:p-6"><div class="mb-3"><h3 class="font-extrabold text-medical-900">آخر النشاطات</h3><p class="text-xs text-gray-400 mt-1">ملخص العمليات الأخيرة</p></div>
 <div class="activity"><div class="flex items-center gap-3"><div class="iconbox bg-blue-50 w-10 h-10"><i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i></div><div><p class="text-sm font-bold">تسجيل مريض جديد</p><p class="text-xs text-gray-400 mt-1">إضافة ملف مريض إلى النظام</p></div></div><span class="text-xs text-gray-400">10:30 ص</span></div>
@@ -61,23 +61,51 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Tajawal','sans-serif']},color
 <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl"><div class="flex items-center gap-3"><div class="iconbox bg-white"><i data-lucide="building-2" class="w-5 h-5 text-medical-700"></i></div><div><p class="text-sm font-bold">فرع النص</p><p class="text-xs text-gray-400 mt-1">فرع المركز</p></div></div><span class="text-xs text-emerald-600 font-bold">نشط</span></div></div></div></section>
 <footer class="mt-8 py-5 border-t border-gray-200 text-center"><p class="text-xs text-gray-400">Shawali Optical Management System</p><p class="text-xs text-gray-400 mt-1">جميع الحقوق محفوظة © 2027</p></footer>
 </div></main>
-<script>
-(function(){
-'use strict';
-function init(){
-if(window.lucide&&typeof window.lucide.createIcons==='function'){window.lucide.createIcons();}
-var date=document.getElementById('date');
-if(date){date.textContent=new Intl.DateTimeFormat('ar-PS',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());}
-var sidebar=document.getElementById('sidebar'),menu=document.getElementById('menu'),overlay=document.getElementById('overlay');
-function close(){sidebar.classList.remove('open');overlay.classList.remove('open');menu.setAttribute('aria-expanded','false');overlay.setAttribute('aria-hidden','true');}
-menu.addEventListener('click',function(){var open=sidebar.classList.toggle('open');overlay.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));overlay.setAttribute('aria-hidden',String(!open));});
-overlay.addEventListener('click',close);
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-document.querySelectorAll('.nav').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.nav').forEach(function(x){x.classList.remove('active');});btn.classList.add('active');if(window.matchMedia('(max-width: 1023px)').matches)close();if(btn.dataset.page!=='dashboard')window.alert('هذه صفحة تنقل تجريبية في المرحلة الأولى.');});});
-document.getElementById('period').addEventListener('change',function(e){var heights=e.target.value==='month'?[45,65,35,90,70,55,40]:[35,55,42,85,65,48,30];document.querySelectorAll('#chart .bar').forEach(function(bar,i){bar.style.height=heights[i]+'%';});});
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, getDoc, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const money=n=>"₪ "+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
+function showError(message){$("dashboard-data-state").textContent=message;}
+function updateBars(sales){
+ const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],totals=Array(7).fill(0),now=new Date();
+ for(const sale of sales){const d=new Date(sale.createdAt||sale.date||0);if(!Number.isNaN(d.getTime())){const diff=Math.floor((now-d)/86400000);if(diff>=0&&diff<7)totals[(d.getDay()+6)%7]+=Number(sale.amount)||0;}}
+ const max=Math.max(...totals,1);const bars=[...document.querySelectorAll("#chart .bar")];
+ bars.forEach((bar,i)=>{bar.style.height=Math.max(4,totals[i]/max*90)+"%";const label=bar.parentElement.querySelector("span");if(label)label.textContent=days[i];});
 }
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init,{once:true});}else{init();}
-})();
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace("./index.html");return;}
+ try{
+  const profileSnap=await getDoc(doc(db,"users",user.uid));
+  if(!profileSnap.exists()||profileSnap.data().active!==true){await auth.signOut();location.replace("./index.html");return;}
+  const profile=profileSnap.data(),admin=profile.role==="admin";
+  $("account-role").textContent=admin?"مدير النظام":"موظف · "+(profile.branch||"");
+  const branchSelect=$("branch");
+  if(!admin){branchSelect.value=profile.branch;branchSelect.disabled=true;branchSelect.closest("div").classList.add("opacity-60");}
+  else branchSelect.value="جميع الفروع";
+  const load=async key=>{const ref=collection(db,key);const snap=admin?(branchSelect.value==="جميع الفروع"?await getDocs(ref):await getDocs(query(ref,where("branch","==",branchSelect.value)))):await getDocs(query(ref,where("branch","==",profile.branch)));return snap.docs.map(d=>({id:d.id,...d.data()}));};
+  const refresh=async()=>{
+   const [sales,customers,exams,stock,lenses]=await Promise.all(["sales","customers","exams","stock","contactLenses"].map(load));
+   $("total-sales").textContent=money(sales.reduce((n,x)=>n+(Number(x.amount)||0),0));
+   $("total-patients").textContent=customers.length.toLocaleString("en-US");
+   $("total-exams").textContent=exams.length.toLocaleString("en-US");
+   $("total-invoices").textContent=sales.length.toLocaleString("en-US");
+   const low=[...stock,...lenses].filter(x=>Number(x.qty||0)<=3).length;
+   const ops=document.querySelectorAll(".panel.xl\\:col-span-2 + .panel .space-y-6 b");
+   if(ops[2])ops[2].textContent=low;
+   if(ops[0])ops[0].textContent="—";if(ops[1])ops[1].textContent="—";if(ops[3])ops[3].textContent=admin?"—":"—";
+   updateBars(sales);
+   $("dashboard-data-state").textContent="بيانات مباشرة من قاعدة بيانات المركز";
+   const greeting=document.querySelector("main section h2.text-xl");
+   if(greeting)greeting.textContent="مرحباً "+(profile.name||"بك")+" في Shawali Optical";
+  };
+  await refresh();
+  if(admin)branchSelect.addEventListener("change",()=>refresh().catch(e=>showError("تعذر تحديث بيانات الفرع: "+e.message)));
+ }catch(error){console.error(error);showError(error.code==="permission-denied"?"ليس لديك صلاحية لقراءة بيانات هذا القسم.":"تعذر تحميل بيانات المركز: "+error.message);}
+});
 </script>
 </body>
 </html>
