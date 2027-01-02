@@ -1522,3 +1522,7 @@ input:focus,select:focus,textarea:focus{outline-color:#c9aa62!important;border-c
  .dashboard-grid .tile h2{font-size:14px!important;padding:10px 10px 5px!important}
  .dashboard-grid .tile .tile-arrow{font-size:20px!important;bottom:5px;left:7px}
 }
+
+
+/* Critical visibility guard: author ID selectors must never override the hidden attribute. */
+[hidden]{display:none!important;visibility:hidden!important}
