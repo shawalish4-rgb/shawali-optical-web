@@ -94,7 +94,21 @@
   },7000);
 })();
 </script>
-<script type="module" src="app.js?v=render-unblocked-20270102"></script><script src="experience-ui.js?v=render-unblocked-20270102"></script>
+<script>
+(function(){
+  var started=false;
+  window.addEventListener("shawali:app-ready",function(){started=true;});
+  var form=document.getElementById("login-form");
+  if(form) form.addEventListener("submit",function(e){
+    if(!started){
+      e.preventDefault();
+      var box=document.getElementById("login-error");
+      if(box) box.textContent="ملف تشغيل النظام لم يكتمل تحميله؛ لم يتم إرسال بيانات الدخول. افحص اتصال الإنترنت أو افتح الصفحة في Safari.";
+    }
+  },true);
+})();
+</script>
+<script type="module" src="app.js?v=335" onerror="var n=document.getElementById('login-error');if(n)n.textContent='فشل تحميل ملف تشغيل النظام (app.js). أعد فتح الصفحة بعد التأكد من الاتصال.';"></script><script src="experience-ui.js?v=render-unblocked-20270102"></script>
 <script src="saas-suite.js?v=render-unblocked-20270102"></script><script src="lucide-icons.js?v=render-unblocked-20270102"></script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});}</script>
 </body></html>
