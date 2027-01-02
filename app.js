@@ -74,13 +74,13 @@ function renderList(){
  editAction+'<button class="secondary" data-view="__ID__" type="button">فتح الملف</button>'+(profile.role==="admin"?' <button class="danger" data-delete="__ID__">حذف</button>':''):
  current==="sales"?'<button class="secondary" data-print="__ID__" type="button">طباعة الفاتورة</button>'+(profile.role==="admin"?' <button class="danger" data-delete="__ID__">حذف</button>':''):
  (profile.role==="admin"?'<button class="danger" data-delete="__ID__">حذف</button>':'—');
- const normalize=value=>String(value??"").toLocaleLowerCase("ar").replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
- const searchMarkup=current==="customers"?'<div class="patient-search-shell"><span class="patient-search-icon">⌕</span><input id="patient-search" type="search" autocomplete="off" placeholder="ابحث باسم المريض أو رقم الهاتف..."><span class="patient-mic">♩</span></div><p id="patient-search-count" class="patient-search-count" aria-live="polite"></p>':"";
+ const normalize=value=>String(value??"").toLocaleLowerCase("ar").normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[^\p{L}\p{N}]/gu,"");
+ const searchMarkup=current==="customers"?'<div class="patient-search-shell"><span class="patient-search-icon">⌕</span><input id="patient-search" type="search" autocomplete="off" placeholder="ابحث بالاسم أو رقم الهاتف (حتى مع المسافات والرموز)..."><span class="patient-mic">♩</span></div><p id="patient-search-count" class="patient-search-count" aria-live="polite"></p>':"";
  $("#module-list").innerHTML=searchMarkup+'<div id="records-table-area"></div>';
  const area=$("#records-table-area");
  const draw=(term="")=>{
   const q=normalize(term);
-  const filtered=current==="customers"&&q?rows.filter(r=>normalize([r.name,r.phone].join(" ")).includes(q)):rows;
+  const filtered=current==="customers"&&q?rows.filter(r=>[r.name,r.phone,r.id].some(value=>normalize(value).includes(q))):rows;
   if($("#patient-search-count"))$("#patient-search-count").textContent=q?"نتائج البحث "+filtered.length+" من "+rows.length:"عدد المرضى "+rows.length;
   if(current==="customers"){
    const ordered=[...filtered].sort((x,y)=>String(y.createdAt||"").localeCompare(String(x.createdAt||"")));
