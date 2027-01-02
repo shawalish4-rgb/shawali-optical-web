@@ -17,7 +17,7 @@
 <label>اختر الفرع<select id="login-branch" required><option value="">اختر الفرع</option><option value="admin">الإدارة / المدير</option><option value="جلال">فرع شارع جلال</option><option value="الأقصى">فرع الأقصى</option><option value="النص">فرع النص</option></select></label>
 <label>اسم المستخدم أو البريد الإلكتروني<input id="email" type="text" autocomplete="username" required></label>
 <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label>
-<button class="primary" type="submit">دخول إلى النظام</button><p id="login-error" class="error" role="alert"></p></form></section>
+<button id="login-submit" class="primary" type="submit">دخول إلى النظام</button><p id="login-error" class="error" role="alert" aria-live="assertive"></p></form></section>
 <main id="app-screen" hidden>
 <aside class="reference-sidebar" aria-label="القائمة الرئيسية">
  <div class="sidebar-brand"><div class="sidebar-eye">◉</div><b>SHAWALI OPTICAL</b></div>
@@ -97,7 +97,18 @@
 <script>
 (function(){
   var started=false;
+  var button=document.getElementById("login-submit");
+  var box=document.getElementById("login-error");
   window.addEventListener("shawali:app-ready",function(){started=true;});
+  if(button) button.addEventListener("click",function(){
+    if(!started){
+      button.textContent="جاري فحص تشغيل النظام...";
+      if(box) box.textContent="لحظة واحدة، يتم تهيئة تسجيل الدخول. إذا استمرت الرسالة فملف التشغيل لم يبدأ بشكل صحيح.";
+      window.setTimeout(function(){
+        if(!started){button.textContent="إعادة المحاولة";if(box)box.textContent="تعذر تشغيل وحدة تسجيل الدخول. حدّث الصفحة تحديثاً كاملاً ثم جرّب مرة أخرى."}
+      },1800);
+    }
+  },true);
   var form=document.getElementById("login-form");
   if(form) form.addEventListener("submit",function(e){
     if(!started){
