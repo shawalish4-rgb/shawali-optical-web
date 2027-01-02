@@ -60,7 +60,7 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Tajawal','sans-serif']},color
 <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl"><div class="flex items-center gap-3"><div class="iconbox bg-white"><i data-lucide="building-2" class="w-5 h-5 text-medical-700"></i></div><div><p class="text-sm font-bold">فرع الأقصى</p><p class="text-xs text-gray-400 mt-1">فرع المركز</p></div></div><span class="text-xs text-emerald-600 font-bold">نشط</span></div>
 <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl"><div class="flex items-center gap-3"><div class="iconbox bg-white"><i data-lucide="building-2" class="w-5 h-5 text-medical-700"></i></div><div><p class="text-sm font-bold">فرع النص</p><p class="text-xs text-gray-400 mt-1">فرع المركز</p></div></div><span class="text-xs text-emerald-600 font-bold">نشط</span></div></div></div></section>
 <footer class="mt-8 py-5 border-t border-gray-200 text-center"><p class="text-xs text-gray-400">Shawali Optical Management System</p><p class="text-xs text-gray-400 mt-1">جميع الحقوق محفوظة © 2027</p></footer>
-</div></main>
+</div><div id="module-overlay" class="fixed inset-0 z-[80] hidden" style="background:#f5f7fa"><div class="h-full flex flex-col"><div class="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between"><b class="text-medical-900">Shawali Optical</b><button id="close-module-overlay" class="rounded-lg border border-gray-200 px-4 py-2 text-sm font-bold text-medical-800" type="button">العودة إلى لوحة التحكم</button></div><iframe id="module-frame" title="قسم إدارة المركز" class="w-full flex-1 border-0 bg-gray-50" src="about:blank"></iframe></div></div></main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -107,5 +107,15 @@ onAuthStateChanged(auth,async user=>{
  }catch(error){console.error(error);showError(error.code==="permission-denied"?"ليس لديك صلاحية لقراءة بيانات هذا القسم.":"تعذر تحميل بيانات المركز: "+error.message);}
 });
 </script>
-</body>
+<script>
+(function(){
+ const overlay=document.getElementById("module-overlay"),frame=document.getElementById("module-frame");
+ function openModule(key){if(!key)return;overlay.classList.remove("hidden");document.body.style.overflow="hidden";frame.src="./index.html#module="+encodeURIComponent(key);}
+ function closeModule(){overlay.classList.add("hidden");document.body.style.overflow="";frame.src="about:blank";}
+ document.querySelectorAll("[data-open-module]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openModule(el.dataset.openModule);}));
+ document.getElementById("close-module-overlay").addEventListener("click",closeModule);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!overlay.classList.contains("hidden"))closeModule();});
+ window.shawaliOpenModule=openModule;
+})();
+</script></body>
 </html>
