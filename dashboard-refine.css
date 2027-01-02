@@ -455,3 +455,13 @@ body{background:#edf3f3!important;color:var(--ref-ink)!important}
 .exam-ref-patient-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .exam-ref-date{padding:0}
 @media(max-width:560px){.exam-ref-patient-grid{grid-template-columns:1fr}}
+
+/* Exam layout: OD on the left, OS on the right */
+.exam-ref-sheet{direction:ltr!important}
+.exam-ref-patient,.exam-ref-addon,.exam-ref-squint,.exam-ref-bottom-fields{direction:rtl!important}
+.exam-ref-eye.od{order:1!important}
+.exam-ref-eye.os{order:2!important}
+.exam-ref-eye{direction:rtl!important}
+.exam-ref-eye h3,.exam-ref-eye h4,.exam-ref-eye label{text-align:right!important}
+.exam-ref-eye .exam-ref-va,.exam-ref-eye .exam-ref-rx,.exam-ref-eye .exam-ref-pressure{direction:rtl!important}
+.exam-ref-eye .exam-ref-retino{direction:rtl!important;justify-content:flex-start!important}
