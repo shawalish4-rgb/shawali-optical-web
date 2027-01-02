@@ -27,7 +27,7 @@
 <script>
 const $=id=>document.getElementById(id);
 const numericFields=[["odSph",-20,20,0.25],["odCyl",-6,6,0.25],["odAxis",0,180,1],["odAdd",0,4,0.25],["osSph",-20,20,0.25],["osCyl",-6,6,0.25],["osAxis",0,180,1],["osAdd",0,4,0.25]];
-numericFields.forEach(([id,min,max,step])=>{const el=$(id);el.innerHTML='';const values=[];for(let n=max;n>=step-step/100;n-=step)values.push(Number(n.toFixed(2)));values.push(0);for(let n=-step;n>=min-step/100;n-=step)values.push(Number(n.toFixed(2)));values.forEach(v=>{const op=document.createElement('option');op.value=String(v);op.textContent=(id.toLowerCase().includes('axis')||id.toLowerCase().includes('add')?'':(v>0?'+':''))+v.toFixed(step===1?0:2);el.appendChild(op)});el.value='0'});
+numericFields.forEach(([id,min,max,step])=>{const el=$(id);el.innerHTML='';const values=[];for(let n=max;n>=step-step/100;n-=step)values.push(Number(n.toFixed(2)));values.push(0);for(let n=-step;n>=min-step/100;n-=step)values.push(Number(n.toFixed(2)));values.forEach(v=>{const op=document.createElement('option');op.value=String(v);op.textContent=(id.toLowerCase().includes('axis')?'':(v>0?'+':''))+v.toFixed(step===1?0:2);el.appendChild(op)});el.value='0'});
 const ids=['odSph','odCyl','odAxis','odAdd','odVa','odIop','osSph','osCyl','osAxis','osAdd','osVa','osIop','pd','pdRight','pdLeft','lens','notes'];
 function val(id){return $(id).value.trim()||'—'}function eye(prefix){return [val(prefix+'Sph'),val(prefix+'Cyl'),val(prefix+'Axis')].join(' / ')}
 function summary(){$('odSummary').textContent=eye('od');$('osSummary').textContent=eye('os');$('pdSummary').textContent=val('pd');$('lensSummary').textContent=$('lens').value}
