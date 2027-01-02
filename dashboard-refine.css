@@ -449,3 +449,9 @@ body{background:#edf3f3!important;color:var(--ref-ink)!important}
 #module-panel:has(.exam-ref-sheet){padding-bottom:0}
 #module-panel:has(.exam-ref-sheet) #module-form{display:block}
 @media(max-width:560px){.exam-ref-sheet{gap:13px}.exam-ref-eye{padding:15px 12px}.exam-ref-eye h3{font-size:17px}.exam-ref-sheet input:not([type=checkbox]),.exam-ref-sheet select{min-height:54px}.exam-ref-actions button{min-height:56px}}
+
+.exam-ref-patient{display:flex;flex-direction:column;gap:12px;padding:16px;background:#fff;border:1px solid #dfe7ed;border-radius:20px}
+.exam-ref-patient h3{margin:0;color:#17283e;font-size:18px;font-weight:850}
+.exam-ref-patient-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exam-ref-date{padding:0}
+@media(max-width:560px){.exam-ref-patient-grid{grid-template-columns:1fr}}
