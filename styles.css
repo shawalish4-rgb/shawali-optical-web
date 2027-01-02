@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+500;600;700;800&display=swap');
 :root{font-family:'Cairo',system-ui,-apple-system,"Segoe UI",sans-serif;color:#14283a;background:#f1f6f8;--teal:#087f91;--teal-dark:#075f70;--gold:#e7aa35;--line:#e1e9ec;--card:#fff;--muted:#788896}
 *{box-sizing:border-box}body{margin:0;padding-bottom:88px}button,input,select,textarea{font:inherit}button{cursor:pointer}
 .app-header{height:78px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(22px,calc((100vw - 1120px)/2));background:#fff;border-bottom:1px solid var(--line)}
