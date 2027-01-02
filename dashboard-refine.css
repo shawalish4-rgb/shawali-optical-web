@@ -125,3 +125,57 @@ main{max-width:1280px!important;margin:16px auto!important;padding:0 16px!import
   #app-screen .dashboard-grid .tile p{display:block!important;min-height:38px!important;font-size:10px!important;padding:2px 5px 8px!important}
   #app-screen .dashboard-grid .tile::before{min-height:100px!important}
 }
+
+
+/* Gold icon-only dashboard cards */
+#app-screen .dashboard-grid .tile{
+  min-height:166px!important;
+  padding:18px 10px 14px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  background:linear-gradient(145deg,#fffefa,#f8f3e8)!important;
+  border:1px solid #dfc47f!important;
+  border-radius:20px!important;
+  box-shadow:0 5px 16px rgba(126,94,35,.09)!important;
+}
+#app-screen .dashboard-grid .tile::before,
+#app-screen .dashboard-grid .tile::after{display:none!important;content:none!important}
+#app-screen .dashboard-grid .tile .tile-icon{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  flex:0 0 66px!important;
+  width:66px!important;
+  height:66px!important;
+  margin:0 auto 3px!important;
+  border-radius:0!important;
+  background-color:transparent!important;
+  background-size:400% 400%!important;
+  filter:sepia(1) saturate(5) hue-rotate(2deg) brightness(.88) contrast(1.12)!important;
+  box-shadow:none!important;
+}
+#app-screen .dashboard-grid .tile h2{
+  display:block!important;
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  margin:0!important;
+  padding:2px 4px!important;
+  color:#59451e!important;
+  background:transparent!important;
+  text-align:center!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  line-height:1.4!important;
+}
+#app-screen .dashboard-grid .tile p{display:none!important}
+#app-screen .dashboard-grid .tile .tile-arrow{display:none!important}
+@media(max-width:560px){
+  #app-screen .dashboard-grid{gap:10px!important}
+  #app-screen .dashboard-grid .tile{min-height:145px!important;padding:12px 6px!important;gap:6px!important}
+  #app-screen .dashboard-grid .tile .tile-icon{width:58px!important;height:58px!important;flex-basis:58px!important}
+  #app-screen .dashboard-grid .tile h2{font-size:13px!important}
+}
